@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recently Viewed | News Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .recent-page {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .recent-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .recent-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .recent-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+        }
+
+        .recent-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .recent-card-content {
+            padding: 18px;
+        }
+
+        .recent-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .recent-card a {
+            text-decoration: none;
+        }
+
+        .recent-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .remove-recent,
+        .clear-recent {
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .remove-recent {
+            background: #dc3545;
+        }
+
+        .clear-recent {
+            background: #333;
+        }
+
+        .empty-recent {
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .empty-recent a {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        📰 NEWS HUB | Your Daily News Destination
+    </div>
+
+    <header>
+        <h1>NEWS HUB</h1>
+        <p>Your Daily Source of Latest News</p>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('news') }}">Home</a>
+        <a href="{{ url_for('bookmarks') }}">My Bookmarks</a>
+        <a href="{{ url_for('recently_viewed') }}">Recently Viewed</a>
+    </nav>
+
+    <main class="recent-page">
+
+        <div class="recent-heading">
+            <h2>🕒 Recently Viewed Articles</h2>
+
+            <button
+                type="button"
+                class="clear-recent"
+                id="clearRecent">
+                Clear All
+            </button>
+        </div>
+
+        <div id="recentList" class="recent-list"></div>
+
+        <div id="emptyRecent" class="empty-recent" style="display:none;">
+            <h2>No Recently Viewed Articles</h2>
+            <p>Articles you read will appear here.</p>
+            <a href="{{ url_for('news') }}">Explore Latest News →</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 News Hub | Built with Python and Flask</p>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = "newsHubRecentlyViewed";
+
+        const recentList = document.getElementById("recentList");
+        const emptyRecent = document.getElementById("emptyRecent");
+        const clearRecent = document.getElementById("clearRecent");
+
+        function displayRecentArticles() {
+
+            const articles = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            recentList.innerHTML = "";
+
+            if (articles.length === 0) {
+                emptyRecent.style.display = "block";
+                clearRecent.style.display = "none";
+                return;
+            }
+
+            emptyRecent.style.display = "none";
+            clearRecent.style.display = "inline-block";
+
+            articles.forEach((article, index) => {
+
+                const card = document.createElement("div");
+                card.className = "recent-card";
+
+                const image = document.createElement("img");
+                image.src = article.image || "";
+                image.alt = article.title || "News Article";
+
+                if (!article.image) {
+                    image.style.display = "none";
+                }
+
+                const content = document.createElement("div");
+                content.className = "recent-card-content";
+
+                const heading = document.createElement("h3");
+                heading.textContent = article.title || "News Article";
+
+                const source = document.createElement("p");
+                source.textContent = "Source: " + (article.source || "News Source");
+
+                const actions = document.createElement("div");
+                actions.className = "recent-actions";
+
+                const readLink = document.createElement("a");
+                readLink.textContent = "Read Article →";
+                readLink.href = "/article?" + new URLSearchParams({
+                    title: article.title || "",
+                    description: article.description || "",
+                    content: article.content || "",
+                    image: article.image || "",
+                    source: article.source || "",
+                    published: article.published || "",
+                    original_url: article.original_url || ""
+                }).toString();
+
+                const removeButton = document.createElement("button");
+                removeButton.textContent = "Remove";
+                removeButton.className = "remove-recent";
+
+                removeButton.addEventListener("click", function () {
+                    removeArticle(index);
+                });
+
+                actions.appendChild(readLink);
+                actions.appendChild(removeButton);
+
+                content.appendChild(heading);
+                content.appendChild(source);
+                content.appendChild(actions);
+
+                card.appendChild(image);
+                card.appendChild(content);
+
+                recentList.appendChild(card);
+            });
+        }
+
+        function removeArticle(index) {
+
+            const articles = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            articles.splice(index, 1);
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+
+            displayRecentArticles();
+        }
+
+        clearRecent.addEventListener("click", function () {
+
+            if (confirm("Are you sure you want to clear your viewing history?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                displayRecentArticles();
+            }
+
+        });
+
+        displayRecentArticles();
+    </script>
+
+</body>
+</html>

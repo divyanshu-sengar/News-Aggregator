@@ -1,0 +1,571 @@
+
+/* =========================================
+   NEWS HUB - PROFESSIONAL COMPLETE DESIGN
+========================================= */
+
+/* GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fb;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* TOP ANNOUNCEMENT BAR */
+.top-bar {
+    background: #07152f;
+    color: #eaf2ff;
+    text-align: center;
+    padding: 10px 15px;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #0b1736, #123d70);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+header p {
+    color: #cbdcf1;
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+/* NAVIGATION */
+nav {
+    background: #102544;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px;
+}
+
+nav a {
+    color: #eaf2ff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    background: #1976b9;
+    color: white;
+}
+
+/* MAIN CONTAINER */
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 22px;
+}
+
+/* WELCOME SECTION */
+.welcome {
+    background: white;
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 14px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 18px rgba(15, 35, 65, 0.07);
+}
+
+.welcome h2 {
+    color: #102544;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* TRENDING SECTION */
+.trending-section {
+    margin: 35px 0 45px;
+}
+
+.trending-section > h2,
+.all-news-section > h2 {
+    color: #102544;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.trending-section > p {
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+/* TRENDING GRID */
+.trending-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* TRENDING CARD */
+.trending-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 18px rgba(15, 35, 65, 0.07);
+    transition: 0.3s ease;
+}
+
+.trending-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(15, 35, 65, 0.14);
+}
+
+.trending-card img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    display: block;
+}
+
+.trending-card > span {
+    display: inline-block;
+    margin: 18px 18px 5px;
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.trending-card h3 {
+    color: #102544;
+    font-size: 18px;
+    line-height: 1.45;
+    padding: 5px 18px;
+}
+
+.trending-card p {
+    color: #64748b;
+    font-size: 14px;
+    padding: 8px 18px 15px;
+}
+
+.trending-card a {
+    display: inline-block;
+    margin: 0 18px 20px;
+    color: #1769aa;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.trending-card a:hover {
+    color: #102544;
+    text-decoration: underline;
+}
+
+/* SEARCH BAR */
+.search-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 650px;
+    margin: 35px auto;
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-container input:focus {
+    border-color: #1976b9;
+    box-shadow: 0 0 0 3px rgba(25, 118, 185, 0.12);
+}
+
+.search-container button {
+    padding: 14px 25px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-container button:hover {
+    background: #102544;
+}
+
+/* ALL NEWS SECTION */
+.all-news-section {
+    margin-top: 35px;
+}
+
+.all-news-section > h2 {
+    margin: 25px 0 15px;
+}
+
+/* NEWS GRID */
+.news-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 25px 0 45px;
+}
+
+/* NEWS CARD */
+.news-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(15, 35, 65, 0.08);
+    transition: 0.3s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(15, 35, 65, 0.15);
+}
+
+/* NEWS IMAGES */
+.news-image,
+.news-card img {
+    width: calc(100% + 36px);
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    margin: -18px -18px 18px;
+}
+
+.no-image {
+    width: 100%;
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5e7eb;
+    color: #64748b;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* NEWS CATEGORY LABEL */
+.news-card span {
+    display: inline-block;
+    margin-bottom: 10px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* NEWS TITLE */
+.news-card h3 {
+    color: #172554;
+    font-size: 19px;
+    line-height: 1.45;
+    margin: 12px 0;
+}
+
+/* NEWS DESCRIPTION */
+.news-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* NEWS SOURCE */
+.news-card small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* READ MORE LINK */
+.news-card a {
+    display: inline-block;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 5px;
+    transition: 0.3s;
+}
+
+.news-card a:hover {
+    color: #1e40af;
+    text-decoration: underline;
+}
+
+/* BOOKMARK BUTTON */
+.bookmark-btn {
+    display: inline-block;
+    margin: 12px 10px 18px 0;
+    padding: 9px 16px;
+    background: #eff6ff;
+    color: #1769aa;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.bookmark-btn:hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
+}
+
+.bookmark-btn.saved {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.bookmark-btn.saved:hover {
+    background: #fecaca;
+}
+
+/* ERROR MESSAGE */
+.error-message {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    background: #0b1736;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 24px 15px;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+/* TABLET RESPONSIVE */
+@media (max-width: 850px) {
+    .news-container,
+    .trending-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .top-bar {
+        font-size: 11px;
+    }
+
+    header {
+        padding: 32px 15px;
+    }
+
+    header h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px 11px;
+        font-size: 13px;
+    }
+
+    main {
+        margin: 22px auto;
+        padding: 0 14px;
+    }
+
+    .welcome {
+        padding: 28px 18px;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+
+    .trending-section > h2,
+    .all-news-section > h2 {
+        font-size: 23px;
+    }
+
+    .news-container,
+    .trending-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .search-container {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .search-container input,
+    .search-container button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   ARTICLE READING PAGE
+===================================== */
+
+.article-page {
+    max-width: 850px;
+    margin: 20px auto 45px;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(15, 35, 65, 0.08);
+}
+
+.back-link {
+    display: inline-block;
+    color: #1769aa;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.article-page h1 {
+    color: #102544;
+    font-size: 30px;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.article-image {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.article-description {
+    color: #334155;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.article-content {
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.original-source {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 30px;
+    padding-top: 22px;
+    color: #64748b;
+}
+
+.original-source a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #1769aa;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.original-source a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .article-page {
+        padding: 22px 17px;
+    }
+
+    .article-page h1 {
+        font-size: 23px;
+    }
+
+    .article-description {
+        font-size: 16px;
+    }
+
+    .article-content {
+        font-size: 15px;
+    }
+}
+
+/* =====================================
+   MY BOOKMARKS PAGE
+===================================== */
+
+.empty-bookmarks {
+    text-align: center;
+    background: white;
+    padding: 35px 20px;
+    border-radius: 12px;
+    color: #64748b;
+    font-size: 16px;
+    margin: 25px 0;
+}
+
+.empty-bookmarks a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #1769aa;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.empty-bookmarks a:hover {
+    text-decoration: underline;
+}

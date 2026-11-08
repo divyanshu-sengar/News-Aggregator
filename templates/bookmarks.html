@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookmarks | News Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="top-bar">
+        📰 NEWS HUB | Your Saved News Collection
+    </div>
+
+    <header>
+        <h1>NEWS HUB</h1>
+        <p>Your Daily Source of Latest News</p>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('news') }}">Home</a>
+        <a href="{{ url_for('bookmarks') }}" class="active">
+            My Bookmarks
+        </a>
+
+    </nav>
+
+    <main>
+
+        <section class="welcome">
+            <h2>❤️ My Bookmarks</h2>
+            <p>All your saved news articles in one place.</p>
+        </section>
+
+        <section class="all-news-section">
+
+            <h2>📚 Saved Articles</h2>
+
+            <div id="bookmarkContainer" class="news-container">
+                <!-- Saved articles will appear here -->
+            </div>
+
+            <p id="emptyBookmarks" class="empty-bookmarks"
+               style="display: none;">
+                You have not saved any news yet.
+                <br>
+                <a href="{{ url_for('news') }}">Explore Latest News →</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 News Hub | Built with Python and Flask</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

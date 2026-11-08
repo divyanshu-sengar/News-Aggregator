@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Latest News | News Hub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <p>📰 Welcome to News Hub | Stay Updated with the Latest News</p>
+    </div>
+
+    <header>
+        <h1>NEWS HUB</h1>
+        <p>Your Daily Source of Latest News</p>
+    </header>
+
+    <nav>
+        <a href="/news">Home</a>
+
+        <a href="/news?category=all"
+           class="{% if selected_category == 'all' %}active{% endif %}">
+            All News
+        </a>
+
+        <a href="/news?category=technology"
+           class="{% if selected_category == 'technology' %}active{% endif %}">
+            Technology
+        </a>
+
+        <a href="/news?category=sports"
+           class="{% if selected_category == 'sports' %}active{% endif %}">
+            Sports
+        </a>
+
+        <a href="/news?category=business"
+           class="{% if selected_category == 'business' %}active{% endif %}">
+            Business
+        </a>
+
+        <a href="/news?category=entertainment"
+           class="{% if selected_category == 'entertainment' %}active{% endif %}">
+            Entertainment
+        </a>
+        <a href="{{ url_for('bookmarks') }}">
+           My Bookmarks ❤️
+        </a>
+
+    </nav>
+
+    <main>
+
+        <section class="welcome">
+            <h2>
+                {% if selected_category == 'all' %}
+                    Latest News
+                {% else %}
+                    {{ selected_category|title }} News
+                {% endif %}
+            </h2>
+
+            <p>
+                Explore the latest
+                {% if selected_category == 'all' %}
+                    headlines from India.
+                {% else %}
+                    {{ selected_category }} news from India.
+                {% endif %}
+            </p>
+        </section>
+
+        <!-- TRENDING NEWS -->
+
+        <section class="trending-section">
+
+            <h2>🔥 Trending News</h2>
+            <p>Top headlines you should not miss.</p>
+
+            <div class="trending-container">
+
+                {% for article in trending_articles %}
+
+                <article class="trending-card">
+
+                    {% if article.image %}
+                    <img
+                        src="{{ article.image }}"
+                        alt="{{ article.title }}"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.style.display='none';"
+                    >
+                    {% endif %}
+
+                    <span>TOP TRENDING</span>
+
+                    <h3>{{ article.title }}</h3>
+
+                    <p>
+                        {{ article.description or
+                        "Read the full story for more details." }}
+                    </p>
+
+                    <a href="{{ url_for(
+                        'article',
+                        title=article.title,
+                        description=article.description or '',
+                        content=article.content or '',
+                        image=article.image or '',
+                        source=article.source.name if article.source else 'News Source',
+                        published=article.publishedAt or '',
+                        original_url=article.url or ''
+                    ) }}">
+                        Read Story →
+                    </a>
+
+                    {% if article.url %}
+                    <button
+                        type="button"
+                        class="bookmark-btn"
+                        data-title="{{ article.title }}"
+                        data-url="{{ article.url }}"
+                        data-image="{{ article.image or '' }}">
+                        ♡ Save News
+                    </button>
+                    {% endif %}
+
+                </article>
+
+                {% else %}
+
+                <p>No trending news available right now.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- SEARCH -->
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search news by topic..."
+            >
+
+            <button id="searchButton">Search</button>
+
+        </div>
+
+        {% if error_message %}
+        <p class="error-message">{{ error_message }}</p>
+        {% endif %}
+
+        <!-- ALL NEWS -->
+
+        <section class="all-news-section">
+
+            <h2>📰 All Latest News</h2>
+
+            <div class="news-container">
+
+                {% for article in articles %}
+
+                <article class="news-card">
+
+                    {% if article.image %}
+                    <img
+                        src="{{ article.image }}"
+                        alt="{{ article.title }}"
+                        class="news-image"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.style.display='none';"
+                    >
+                    {% else %}
+                    <div class="no-image">
+                        Image not available
+                    </div>
+                    {% endif %}
+
+                    <span>
+                        {{ selected_category|upper if selected_category != 'all'
+                           else 'INDIA NEWS' }}
+                    </span>
+
+                    <h3>{{ article.title }}</h3>
+
+                    <p>
+                        {{ article.description or
+                        "Read the full story for more details." }}
+                    </p>
+
+                    <small>
+                        Source: {{ article.source.name or "News Source" }}
+                    </small>
+
+                    <br><br>
+
+                    <a href="{{ url_for(
+                        'article',
+                        title=article.title,
+                        description=article.description or '',
+                        content=article.content or '',
+                        image=article.image or '',
+                        source=article.source.name if article.source else 'News Source',
+                        published=article.publishedAt or '',
+                        original_url=article.url or ''
+                    ) }}">
+                        Read Full News →
+                    </a>
+
+                    {% if article.url %}
+                    <button
+                        type="button"
+                        class="bookmark-btn"
+                        data-title="{{ article.title }}"
+                        data-url="{{ article.url }}"
+                        data-image="{{ article.image or '' }}">
+                        ♡ Save News
+                    </button>
+                    {% endif %}
+
+                </article>
+
+                {% else %}
+
+                    {% if not error_message %}
+                    <p>No news articles available in this category right now.</p>
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 News Hub | Built with Python and Flask</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
