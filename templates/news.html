@@ -1,142 +1,1020 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="News Hub - Latest news, trending stories and live news channels.">
     <title>Latest News | News Hub</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg:#f3f6fc;
+            --surface:#ffffff;
+            --surface2:#edf2fa;
+            --text:#17233b;
+            --muted:#718096;
+            --border:#e2e8f0;
+            --primary:#2858d9;
+            --shadow:0 12px 35px rgba(24,43,83,.08);
+        }
+
+        body.dark-mode {
+            --bg:#0a1220;
+            --surface:#111d30;
+            --surface2:#1a2a42;
+            --text:#edf3ff;
+            --muted:#a5b2c8;
+            --border:#293951;
+            --primary:#83a4ff;
+            --shadow:0 12px 35px rgba(0,0,0,.25);
+        }
+
+        * { box-sizing:border-box; }
+
+        body {
+            margin:0;
+            background:var(--bg);
+            color:var(--text);
+            font-family:'DM Sans',sans-serif;
+            transition:background .25s,color .25s;
+        }
+
+        a { color:inherit; text-decoration:none; }
+        button,input,select { font:inherit; }
+
+        .top-strip {
+            background:#0c1830;
+            color:#dce7ff;
+            padding:10px 6%;
+            display:flex;
+            justify-content:space-between;
+            gap:15px;
+            font-size:12px;
+        }
+
+        .top-strip strong { color:#91b0ff; }
+
+        .site-header {
+            background:var(--surface);
+            border-bottom:1px solid var(--border);
+            padding:18px 6%;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:20px;
+        }
+
+        .brand {
+            display:flex;
+            align-items:center;
+            gap:13px;
+        }
+
+        .brand-icon {
+            width:48px;
+            height:48px;
+            border-radius:14px;
+            display:grid;
+            place-items:center;
+            color:white;
+            font-size:25px;
+            font-weight:800;
+            background:linear-gradient(135deg,#2455d5,#7195ff);
+            box-shadow:0 8px 22px #2858d944;
+        }
+
+        .brand h1 {
+            margin:0;
+            font:800 25px 'Manrope',sans-serif;
+            letter-spacing:-1px;
+        }
+
+        .brand h1 span { color:#4776ef; }
+
+        .brand p {
+            margin:3px 0 0;
+            color:var(--muted);
+            font-size:10px;
+            letter-spacing:2px;
+        }
+
+        .header-actions {
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        .header-control {
+            padding:11px 13px;
+            border:1px solid var(--border);
+            border-radius:10px;
+            color:var(--text);
+            background:var(--surface);
+            cursor:pointer;
+            font-size:13px;
+        }
+
+        .header-control:hover { border-color:var(--primary); }
+
+        nav {
+            display:flex;
+            gap:25px;
+            padding:0 6%;
+            overflow-x:auto;
+            white-space:nowrap;
+            background:var(--surface);
+            border-bottom:1px solid var(--border);
+        }
+
+        nav a {
+            padding:17px 0;
+            color:var(--muted);
+            font-size:13px;
+            font-weight:700;
+            border-bottom:3px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            color:var(--primary);
+            border-bottom-color:var(--primary);
+        }
+
+        .container {
+            max-width:1250px;
+            margin:auto;
+            padding:35px 25px 65px;
+        }
+
+        .welcome {
+            position:relative;
+            overflow:hidden;
+            padding:48px 6%;
+            border-radius:23px;
+            color:white;
+            background:
+                radial-gradient(circle at 85% 15%,#8aaaff55,transparent 28%),
+                linear-gradient(120deg,#0d1932,#1c3d82 65%,#2858d9);
+            box-shadow:0 20px 50px #193a821f;
+        }
+
+        .welcome:after {
+            content:"NEWS";
+            position:absolute;
+            right:-10px;
+            bottom:-45px;
+            color:#ffffff09;
+            font:800 clamp(100px,17vw,210px) 'Manrope',sans-serif;
+            pointer-events:none;
+        }
+
+        .welcome-content { position:relative; z-index:1; }
+
+        .eyebrow {
+            display:inline-block;
+            padding:8px 13px;
+            border:1px solid #ffffff40;
+            border-radius:30px;
+            background:#ffffff15;
+            font-size:11px;
+            font-weight:800;
+            letter-spacing:1.5px;
+        }
+
+        .welcome h2 {
+            margin:22px 0 12px;
+            font:800 clamp(35px,5vw,55px)/1.12 'Manrope',sans-serif;
+            letter-spacing:-1.8px;
+        }
+
+        .welcome h2 span { color:#a7c0ff; }
+
+        .welcome p {
+            max-width:650px;
+            color:#d6e1f8;
+            font-size:14px;
+            line-height:1.8;
+            margin:0;
+        }
+
+        .hero-actions {
+            display:flex;
+            flex-wrap:wrap;
+            gap:12px;
+            margin-top:24px;
+        }
+
+        .hero-button {
+            display:inline-block;
+            padding:12px 19px;
+            border-radius:10px;
+            background:white;
+            color:#17356f;
+            font-size:13px;
+            font-weight:800;
+            transition:.2s;
+        }
+
+        .hero-button.outline {
+            background:#ffffff12;
+            color:white;
+            border:1px solid #ffffff55;
+        }
+
+        .hero-button:hover { transform:translateY(-3px); }
+
+        .section-heading {
+            display:flex;
+            justify-content:space-between;
+            align-items:end;
+            gap:15px;
+            margin:43px 0 20px;
+        }
+
+        .section-heading h2 {
+            margin:0;
+            font:800 25px 'Manrope',sans-serif;
+            letter-spacing:-.6px;
+        }
+
+        .section-heading p {
+            color:var(--muted);
+            font-size:13px;
+            margin:7px 0 0;
+        }
+
+        .section-count {
+            color:var(--primary);
+            font-size:12px;
+            font-weight:800;
+        }
+
+        .trending-container,
+        .news-container,
+        .live-container {
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:21px;
+        }
+
+        .trending-card,
+        .news-card,
+        .live-card {
+            min-width:0;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            background:var(--surface);
+            border:1px solid var(--border);
+            border-radius:17px;
+            box-shadow:0 5px 18px #192d5008;
+            transition:transform .25s,box-shadow .25s,border-color .25s;
+        }
+
+        .trending-card:hover,
+        .news-card:hover,
+        .live-card:hover {
+            transform:translateY(-5px);
+            border-color:var(--primary);
+            box-shadow:var(--shadow);
+        }
+
+        .trending-card img,
+        .news-image {
+            width:100%;
+            height:205px;
+            object-fit:cover;
+            display:block;
+            background:var(--surface2);
+        }
+
+        .no-image {
+            height:205px;
+            display:grid;
+            place-items:center;
+            background:var(--surface2);
+            color:var(--muted);
+            font-size:13px;
+        }
+
+        .card-content {
+            padding:19px;
+            display:flex;
+            flex-direction:column;
+            flex:1;
+        }
+
+        .card-label {
+            display:inline-block;
+            width:max-content;
+            max-width:100%;
+            padding:6px 10px;
+            border-radius:30px;
+            color:var(--primary);
+            background:var(--surface2);
+            font-size:10px;
+            font-weight:800;
+            letter-spacing:.8px;
+        }
+
+        .card-content h3 {
+            margin:13px 0 10px;
+            font:800 17px/1.45 'Manrope',sans-serif;
+            overflow-wrap:anywhere;
+        }
+
+        .card-content p {
+            margin:0 0 15px;
+            color:var(--muted);
+            font-size:13px;
+            line-height:1.75;
+            overflow-wrap:anywhere;
+        }
+
+        .card-meta {
+            margin-top:auto;
+            padding-top:12px;
+            color:var(--muted);
+            font-size:11px;
+            border-top:1px solid var(--border);
+        }
+
+        .card-actions {
+            display:flex;
+            flex-wrap:wrap;
+            align-items:center;
+            gap:9px;
+            margin-top:14px;
+        }
+
+        .read-link,
+        .bookmark-btn {
+            display:inline-flex;
+            justify-content:center;
+            align-items:center;
+            padding:10px 13px;
+            border-radius:9px;
+            font-size:12px;
+            font-weight:800;
+            cursor:pointer;
+            transition:.2s;
+        }
+
+        .read-link {
+            background:var(--primary);
+            color:white;
+            border:1px solid var(--primary);
+        }
+
+        .bookmark-btn {
+            background:var(--surface2);
+            color:var(--text);
+            border:1px solid var(--border);
+        }
+
+        .read-link:hover,
+        .bookmark-btn:hover {
+            transform:translateY(-2px);
+            filter:brightness(.95);
+        }
+
+        .search-container {
+            display:flex;
+            align-items:center;
+            gap:10px;
+            margin:35px 0 20px;
+            padding:11px;
+            border:1px solid var(--border);
+            border-radius:14px;
+            background:var(--surface);
+            box-shadow:var(--shadow);
+        }
+
+        .search-container input {
+            flex:1;
+            min-width:0;
+            padding:12px;
+            border:0;
+            outline:0;
+            color:var(--text);
+            background:transparent;
+            font-size:14px;
+        }
+
+        .search-container button {
+            padding:13px 21px;
+            border:0;
+            border-radius:9px;
+            color:white;
+            background:var(--primary);
+            font-size:13px;
+            font-weight:800;
+            cursor:pointer;
+        }
+
+        .search-container button:hover { filter:brightness(.9); }
+
+        .error-message {
+            padding:14px 17px;
+            border:1px solid #efb4b4;
+            border-radius:11px;
+            background:#fff0f0;
+            color:#a42d2d;
+            font-size:13px;
+        }
+
+        body.dark-mode .error-message {
+            background:#3a2028;
+            color:#ffb9c4;
+            border-color:#70404c;
+        }
+
+        .empty-message {
+            grid-column:1/-1;
+            padding:30px;
+            text-align:center;
+            color:var(--muted);
+            background:var(--surface);
+            border:1px dashed var(--border);
+            border-radius:15px;
+        }
+
+        /* LIVE TV DESIGN */
+
+        .live-section {
+            margin-top:45px;
+            padding:25px;
+            border:1px solid var(--border);
+            border-radius:20px;
+            background:var(--surface);
+        }
+
+        .live-card {
+            position:relative;
+        }
+
+        /* CHANNEL COVER ART — ORIGINAL CHANNEL LOGOS */
+        .live-top {
+            height:190px;
+            min-height:190px;
+            position:relative;
+            overflow:hidden;
+            isolation:isolate;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            flex-direction:column;
+            gap:10px;
+            padding:18px;
+            background:
+                radial-gradient(circle at 15% 15%,rgba(255,255,255,.18),transparent 32%),
+                linear-gradient(135deg,#101d3b 0%,#173d78 55%,#2858d9 100%);
+            color:white;
+        }
+
+        .live-top::before {
+            content:"";
+            position:absolute;
+            z-index:-1;
+            width:260px;
+            height:260px;
+            right:-95px;
+            bottom:-170px;
+            border:1px solid rgba(255,255,255,.18);
+            border-radius:50%;
+            box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025);
+        }
+
+        .live-top::after {
+            content:"NEWS NETWORK";
+            position:absolute;
+            z-index:-1;
+            left:15px;
+            bottom:9px;
+            color:rgba(255,255,255,.12);
+            font:800 10px 'Manrope',sans-serif;
+            letter-spacing:3px;
+        }
+
+        .live-cover-live {
+            position:absolute;
+            top:13px;
+            left:13px;
+            z-index:2;
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            padding:6px 9px;
+            border-radius:5px;
+            color:#fff;
+            background:#e32636;
+            font-size:9px;
+            font-weight:900;
+            letter-spacing:1.1px;
+            box-shadow:0 4px 14px rgba(0,0,0,.22);
+        }
+
+        .live-cover-live::before {
+            content:"";
+            width:6px;
+            height:6px;
+            border-radius:50%;
+            background:#fff;
+            box-shadow:0 0 8px #fff;
+        }
+
+        .live-channel-brand {
+            width:116px;
+            height:91px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:9px;
+            border:1px solid rgba(255,255,255,.58);
+            border-radius:13px;
+            background:rgba(255,255,255,.97);
+            box-shadow:0 12px 28px rgba(0,0,0,.24);
+        }
+
+        .live-channel-brand img {
+            display:block;
+            max-width:100%;
+            max-height:100%;
+            width:auto;
+            height:auto;
+            object-fit:contain;
+        }
+
+        .live-logo-fallback {
+            color:#fff;
+            background:linear-gradient(135deg,#e32636,#8f1022);
+            width:100%;
+            height:100%;
+            display:grid;
+            place-items:center;
+            border-radius:7px;
+            font:900 31px 'Manrope',sans-serif;
+            letter-spacing:-1px;
+        }
+
+        .live-cover-caption {
+            position:relative;
+            z-index:1;
+            color:#fff;
+            text-align:center;
+            text-shadow:0 2px 8px rgba(0,0,0,.35);
+        }
+
+        .live-cover-caption strong {
+            display:block;
+            font:800 14px 'Manrope',sans-serif;
+            letter-spacing:.3px;
+        }
+
+        .live-cover-caption span {
+            display:block;
+            margin-top:3px;
+            color:rgba(255,255,255,.78);
+            font-size:9px;
+            font-weight:800;
+            letter-spacing:2px;
+        }
+
+        .live-card .card-content { min-height:220px; }
+
+        .live-indicator {
+            display:inline-flex;
+            align-items:center;
+            gap:7px;
+            color:#e53935;
+            font-size:11px;
+            font-weight:800;
+            letter-spacing:1px;
+        }
+
+        .live-dot {
+            width:8px;
+            height:8px;
+            border-radius:50%;
+            background:#e53935;
+            box-shadow:0 0 10px #e53935;
+        }
+
+        .live-watch {
+            display:inline-flex;
+            justify-content:center;
+            padding:11px 15px;
+            border-radius:9px;
+            background:#e53935;
+            color:white;
+            font-size:12px;
+            font-weight:800;
+        }
+
+        .live-watch:hover { background:#c62828; }
+
+        footer {
+            padding:32px 6%;
+            background:#0c1830;
+            color:#dce7ff;
+            text-align:center;
+        }
+
+        footer strong {
+            font:800 20px 'Manrope',sans-serif;
+        }
+
+        footer p {
+            margin:9px 0 0;
+            color:#aab9d2;
+            font-size:12px;
+        }
+
+        @media(max-width:950px) {
+            .trending-container,
+            .news-container,
+            .live-container {
+                grid-template-columns:repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media(max-width:620px) {
+            .top-strip {
+                justify-content:center;
+                text-align:center;
+            }
+
+            .top-strip-right { display:none; }
+
+            .site-header {
+                align-items:flex-start;
+                flex-direction:column;
+                padding:16px 5%;
+            }
+
+            .header-actions { width:100%; }
+            .header-control { flex:1; }
+
+            nav {
+                padding:0 5%;
+                gap:22px;
+            }
+
+            .container { padding:22px 15px 45px; }
+
+            .welcome {
+                padding:35px 23px;
+                border-radius:17px;
+            }
+
+            .welcome h2 { letter-spacing:-1px; }
+
+            .trending-container,
+            .news-container,
+            .live-container {
+                grid-template-columns:1fr;
+            }
+
+            .section-heading h2 { font-size:21px; }
+
+            .search-container { gap:4px; }
+            .search-container input { font-size:12px; }
+            .search-container button { padding:12px 14px; }
+
+            .live-section { padding:16px; }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="top-bar">
-        <p>📰 Welcome to News Hub | Stay Updated with the Latest News</p>
+    <div class="top-strip">
+        <div>
+            <strong>● NEWS HUB</strong>
+            &nbsp;
+            <span data-i18n="tagline">Your Daily Source of Latest News</span>
+        </div>
+
+        <div class="top-strip-right" data-i18n="topline">
+            INDEPENDENT NEWS DISCOVERY · INDIA & WORLD
+        </div>
     </div>
 
-    <header>
-        <h1>NEWS HUB</h1>
-        <p>Your Daily Source of Latest News</p>
+    <header class="site-header">
+        <a href="{{ url_for('home') }}" class="brand">
+            <div class="brand-icon">N</div>
+            <div>
+                <h1>NEWS HUB<span>.</span></h1>
+                <p data-i18n="brandline">THE WORLD, IN FOCUS</p>
+            </div>
+        </a>
+
+        <div class="header-actions">
+            <select id="languageSelect" class="header-control" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="bn">বাংলা</option>
+                <option value="ta">தமிழ்</option>
+                <option value="te">తెలుగు</option>
+                <option value="mr">मराठी</option>
+                <option value="gu">ગુજરાતી</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="ml">മലയാളം</option>
+                <option value="pa">ਪੰਜਾਬੀ</option>
+                <option value="ur">اردو</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+            </select>
+
+            <button id="themeToggle" class="header-control" type="button">
+                🌙 Dark
+            </button>
+        </div>
     </header>
 
     <nav>
-        <a href="/news">Home</a>
+        <a href="{{ url_for('home') }}" data-i18n="home">Home</a>
 
-        <a href="/news?category=all"
-           class="{% if selected_category == 'all' %}active{% endif %}">
-            All News
-        </a>
+        <a href="{{ url_for('news', category='all') }}"
+           class="{% if selected_category == 'all' %}active{% endif %}"
+           data-i18n="allNews">All News</a>
 
-        <a href="/news?category=technology"
-           class="{% if selected_category == 'technology' %}active{% endif %}">
-            Technology
-        </a>
+        <a href="{{ url_for('news', category='technology') }}"
+           class="{% if selected_category == 'technology' %}active{% endif %}"
+           data-i18n="technology">Technology</a>
 
-        <a href="/news?category=sports"
-           class="{% if selected_category == 'sports' %}active{% endif %}">
-            Sports
-        </a>
+        <a href="{{ url_for('news', category='sports') }}"
+           class="{% if selected_category == 'sports' %}active{% endif %}"
+           data-i18n="sports">Sports</a>
 
-        <a href="/news?category=business"
-           class="{% if selected_category == 'business' %}active{% endif %}">
-            Business
-        </a>
+        <a href="{{ url_for('news', category='business') }}"
+           class="{% if selected_category == 'business' %}active{% endif %}"
+           data-i18n="business">Business</a>
 
-        <a href="/news?category=entertainment"
-           class="{% if selected_category == 'entertainment' %}active{% endif %}">
-            Entertainment
-        </a>
-        <a href="{{ url_for('bookmarks') }}">
-           My Bookmarks ❤️
-        </a>
+        <a href="{{ url_for('news', category='entertainment') }}"
+           class="{% if selected_category == 'entertainment' %}active{% endif %}"
+           data-i18n="entertainment">Entertainment</a>
 
+        <a href="#liveTVSection" data-i18n="liveTV">🔴 Live TV</a>
+
+        <a href="{{ url_for('bookmarks') }}" data-i18n="bookmarks">
+            ♥ My Bookmarks
+        </a>
     </nav>
 
-    <main>
+    <main class="container">
+
+        <!-- WELCOME SECTION -->
 
         <section class="welcome">
-            <h2>
-                {% if selected_category == 'all' %}
-                    Latest News
-                {% else %}
-                    {{ selected_category|title }} News
-                {% endif %}
-            </h2>
+            <div class="welcome-content">
 
-            <p>
-                Explore the latest
-                {% if selected_category == 'all' %}
-                    headlines from India.
-                {% else %}
-                    {{ selected_category }} news from India.
-                {% endif %}
-            </p>
+                <span class="eyebrow" data-i18n="eyebrow">
+                    YOUR WORLD. YOUR NEWS.
+                </span>
+
+                <h2>
+                    {% if selected_category == 'all' %}
+                        <span data-i18n="latestHeading">Latest News</span>
+                    {% elif selected_category == 'technology' %}
+                        <span data-i18n="technology">Technology</span>
+                        <span data-i18n="newsWord">News</span>
+                    {% elif selected_category == 'sports' %}
+                        <span data-i18n="sports">Sports</span>
+                        <span data-i18n="newsWord">News</span>
+                    {% elif selected_category == 'business' %}
+                        <span data-i18n="business">Business</span>
+                        <span data-i18n="newsWord">News</span>
+                    {% elif selected_category == 'entertainment' %}
+                        <span data-i18n="entertainment">Entertainment</span>
+                        <span data-i18n="newsWord">News</span>
+                    {% else %}
+                        {{ selected_category|title }}
+                        <span data-i18n="newsWord">News</span>
+                    {% endif %}
+                </h2>
+
+                <p data-i18n="welcomeDescription">
+                    Explore the latest headlines, trending stories and updates from India and around the world.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#allNewsSection"
+                       class="hero-button"
+                       data-i18n="exploreNews">
+                        Explore News ↓
+                    </a>
+
+                    <a href="{{ url_for('bookmarks') }}"
+                       class="hero-button outline"
+                       data-i18n="savedStories">
+                        ♥ Saved Stories
+                    </a>
+                </div>
+
+            </div>
         </section>
+
+        {% if error_message %}
+            <p class="error-message">{{ error_message }}</p>
+        {% endif %}
 
         <!-- TRENDING NEWS -->
 
-        <section class="trending-section">
+        <section>
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="trendingTitle">🔥 Trending News</h2>
+                    <p data-i18n="trendingSubtitle">
+                        Top headlines you should not miss.
+                    </p>
+                </div>
 
-            <h2>🔥 Trending News</h2>
-            <p>Top headlines you should not miss.</p>
+                <span class="section-count" data-i18n="popularNow">
+                    POPULAR NOW
+                </span>
+            </div>
 
             <div class="trending-container">
 
                 {% for article in trending_articles %}
 
-                <article class="trending-card">
+                    <article class="trending-card">
 
-                    {% if article.image %}
-                    <img
-                        src="{{ article.image }}"
-                        alt="{{ article.title }}"
-                        loading="lazy"
-                        onerror="this.onerror=null; this.style.display='none';"
-                    >
-                    {% endif %}
+                        {% if article.image %}
+                            <img src="{{ article.image }}"
+                                 alt="{{ article.title }}"
+                                 loading="lazy"
+                                 onerror="this.onerror=null;this.style.display='none';">
+                        {% else %}
+                            <div class="no-image" data-i18n="imageUnavailable">
+                                Image not available
+                            </div>
+                        {% endif %}
 
-                    <span>TOP TRENDING</span>
+                        <div class="card-content">
 
-                    <h3>{{ article.title }}</h3>
+                            <span class="card-label" data-i18n="topTrending">
+                                TOP TRENDING
+                            </span>
 
-                    <p>
-                        {{ article.description or
-                        "Read the full story for more details." }}
-                    </p>
+                            <h3>{{ article.title }}</h3>
 
-                    <a href="{{ url_for(
-                        'article',
-                        title=article.title,
-                        description=article.description or '',
-                        content=article.content or '',
-                        image=article.image or '',
-                        source=article.source.name if article.source else 'News Source',
-                        published=article.publishedAt or '',
-                        original_url=article.url or ''
-                    ) }}">
-                        Read Story →
-                    </a>
+                            <p>
+                                {{ article.description or "Read the full story for more details." }}
+                            </p>
 
-                    {% if article.url %}
-                    <button
-                        type="button"
-                        class="bookmark-btn"
-                        data-title="{{ article.title }}"
-                        data-url="{{ article.url }}"
-                        data-image="{{ article.image or '' }}">
-                        ♡ Save News
-                    </button>
-                    {% endif %}
+                            <div class="card-actions">
 
-                </article>
+                                <a class="read-link"
+                                   href="{{ url_for(
+                                       'article',
+                                       title=article.title,
+                                       description=article.description or '',
+                                       content=article.content or '',
+                                       image=article.image or '',
+                                       source=article.source.name if article.source else 'News Source',
+                                       published=article.publishedAt or '',
+                                       original_url=article.url or ''
+                                   ) }}"
+                                   data-i18n="readStory">
+                                    Read Story →
+                                </a>
+
+                                {% if article.url %}
+                                    <button type="button"
+                                            class="bookmark-btn"
+                                            data-title="{{ article.title }}"
+                                            data-url="{{ article.url }}"
+                                            data-image="{{ article.image or '' }}"
+                                            data-description="{{ article.description or '' }}"
+                                            data-i18n="saveNews">
+                                        ♡ Save News
+                                    </button>
+                                {% endif %}
+
+                            </div>
+                        </div>
+                    </article>
 
                 {% else %}
 
-                <p>No trending news available right now.</p>
+                    <p class="empty-message" data-i18n="noTrending">
+                        No trending news available right now.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <!-- OFFICIAL LIVE TV SECTION -->
+
+        <section id="liveTVSection" class="live-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="liveTVHeading">
+                        🔴 India News Live TV
+                    </h2>
+
+                    <p data-i18n="liveTVSubtitle">
+                        Watch official news broadcasters live.
+                    </p>
+                </div>
+
+                <span class="section-count" data-i18n="officialChannels">
+                    OFFICIAL CHANNELS
+                </span>
+            </div>
+
+            <div class="live-container">
+
+                {% for channel in live_channels %}
+
+                    <article class="live-card">
+
+                        {% set channel_name_lower = channel.name|lower %}
+                        {% set channel_logo = channel.logo if channel.logo is defined and channel.logo else '' %}
+                        {% if not channel_logo %}
+                            {% if 'aaj tak' in channel_name_lower %}
+                                {% set channel_logo = 'https://commons.wikimedia.org/wiki/Special:FilePath/Aaj_tak_logo.png' %}
+                            {% elif 'abp' in channel_name_lower %}
+                                {% set channel_logo = 'https://commons.wikimedia.org/wiki/Special:FilePath/ABP_News_logo.jpg' %}
+                            {% elif 'ndtv' in channel_name_lower %}
+                                {% set channel_logo = 'https://commons.wikimedia.org/wiki/Special:FilePath/Ndtv-logo-new.svg' %}
+                            {% elif 'dd india' in channel_name_lower %}
+                                {% set channel_logo = 'https://commons.wikimedia.org/wiki/Special:FilePath/DD_India_logo.jpg' %}
+                            {% elif 'dd news' in channel_name_lower %}
+                                {% set channel_logo = 'https://commons.wikimedia.org/wiki/Special:FilePath/DD_News.png' %}
+                            {% elif 'prasar bharati' in channel_name_lower or 'waves' in channel_name_lower or 'doordarshan' in channel_name_lower %}
+                                {% set channel_logo = 'https://commons.wikimedia.org/wiki/Special:FilePath/Doordarshan_Logo_(1).png' %}
+                            {% elif 'india today' in channel_name_lower %}
+                                {% set channel_logo = 'https://commons.wikimedia.org/wiki/Special:FilePath/India_Today_TV_Channel_logo.jpg' %}
+                            {% elif 'news18' in channel_name_lower %}
+                                {% set channel_logo = 'https://commons.wikimedia.org/wiki/Special:FilePath/News18logo.jpg' %}
+                            {% elif 'news24' in channel_name_lower %}
+                                {% set channel_logo = 'https://commons.wikimedia.org/wiki/Special:FilePath/News24_New_Logo.jpg' %}
+                            {% endif %}
+                        {% endif %}
+
+                        <div class="live-top">
+                            <span class="live-cover-live">LIVE</span>
+                            <div class="live-channel-brand">
+                                {% if channel_logo %}
+                                    <img src="{{ channel_logo }}"
+                                         alt="{{ channel.name }} official logo"
+                                         loading="lazy"
+                                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class='live-logo-fallback'>{{ channel.name[:2]|upper }}</div>'">
+                                {% else %}
+                                    <div class="live-logo-fallback">{{ channel.name[:2]|upper }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="live-cover-caption">
+                                <strong>{{ channel.name }}</strong>
+                                <span>OFFICIAL NEWS CHANNEL</span>
+                            </div>
+                        </div>
+
+                        <div class="card-content">
+
+                            <span class="live-indicator">
+                                <span class="live-dot"></span>
+                                <span data-i18n="officialBroadcast">
+                                    OFFICIAL BROADCAST
+                                </span>
+                            </span>
+
+                            <h3>{{ channel.name }}</h3>
+
+                            <p>{{ channel.description }}</p>
+
+                            <div class="card-meta">
+                                {{ channel.language }}
+                            </div>
+
+                            <div class="card-actions">
+                                <a href="{{ channel.url }}"
+                                   class="live-watch"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-i18n="watchLive">
+                                    ▶ Watch Live
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
+                {% else %}
+
+                    <p class="empty-message" data-i18n="noLiveChannels">
+                        No official live channels available.
+                    </p>
 
                 {% endfor %}
 
@@ -144,113 +1022,670 @@
 
         </section>
 
-        <!-- SEARCH -->
+        <!-- NEWS SEARCH -->
 
-        <div class="search-container">
+        <section>
+            <div class="search-container">
 
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search news by topic..."
-            >
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search news by topic..."
+                       data-i18n-placeholder="searchPlaceholder"
+                       aria-label="Search news">
 
-            <button id="searchButton">Search</button>
+                <button id="searchButton"
+                        type="button"
+                        data-i18n="searchButton">
+                    Search
+                </button>
 
-        </div>
+            </div>
 
-        {% if error_message %}
-        <p class="error-message">{{ error_message }}</p>
-        {% endif %}
+            <section id="searchResults" class="news-container"></section>
+        </section>
 
-        <!-- ALL NEWS -->
+        <!-- ALL LATEST NEWS -->
 
-        <section class="all-news-section">
+        <section id="allNewsSection">
 
-            <h2>📰 All Latest News</h2>
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="allLatestTitle">
+                        📰 All Latest News
+                    </h2>
+
+                    <p data-i18n="allLatestSubtitle">
+                        Fresh stories selected for you.
+                    </p>
+                </div>
+
+                <span class="section-count" data-i18n="updatedDaily">
+                    UPDATED DAILY
+                </span>
+            </div>
 
             <div class="news-container">
 
                 {% for article in articles %}
 
-                <article class="news-card">
+                    <article class="news-card">
 
-                    {% if article.image %}
-                    <img
-                        src="{{ article.image }}"
-                        alt="{{ article.title }}"
-                        class="news-image"
-                        loading="lazy"
-                        onerror="this.onerror=null; this.style.display='none';"
-                    >
-                    {% else %}
-                    <div class="no-image">
-                        Image not available
-                    </div>
-                    {% endif %}
+                        {% if article.image %}
+                            <img src="{{ article.image }}"
+                                 alt="{{ article.title }}"
+                                 class="news-image"
+                                 loading="lazy"
+                                 onerror="this.onerror=null;this.style.display='none';">
+                        {% else %}
+                            <div class="no-image" data-i18n="imageUnavailable">
+                                Image not available
+                            </div>
+                        {% endif %}
 
-                    <span>
-                        {{ selected_category|upper if selected_category != 'all'
-                           else 'INDIA NEWS' }}
-                    </span>
+                        <div class="card-content">
 
-                    <h3>{{ article.title }}</h3>
+                            <span class="card-label">
+                                {% if selected_category != 'all' %}
+                                    {{ selected_category|upper }}
+                                {% else %}
+                                    INDIA NEWS
+                                {% endif %}
+                            </span>
 
-                    <p>
-                        {{ article.description or
-                        "Read the full story for more details." }}
-                    </p>
+                            <h3>{{ article.title }}</h3>
 
-                    <small>
-                        Source: {{ article.source.name or "News Source" }}
-                    </small>
+                            <p>
+                                {{ article.description or "Read the full story for more details." }}
+                            </p>
 
-                    <br><br>
+                            <div class="card-meta">
+                                <span data-i18n="sourceLabel">Source:</span>
+                                {{ article.source.name if article.source else "News Source" }}
+                            </div>
 
-                    <a href="{{ url_for(
-                        'article',
-                        title=article.title,
-                        description=article.description or '',
-                        content=article.content or '',
-                        image=article.image or '',
-                        source=article.source.name if article.source else 'News Source',
-                        published=article.publishedAt or '',
-                        original_url=article.url or ''
-                    ) }}">
-                        Read Full News →
-                    </a>
+                            <div class="card-actions">
 
-                    {% if article.url %}
-                    <button
-                        type="button"
-                        class="bookmark-btn"
-                        data-title="{{ article.title }}"
-                        data-url="{{ article.url }}"
-                        data-image="{{ article.image or '' }}">
-                        ♡ Save News
-                    </button>
-                    {% endif %}
+                                <a class="read-link"
+                                   href="{{ url_for(
+                                       'article',
+                                       title=article.title,
+                                       description=article.description or '',
+                                       content=article.content or '',
+                                       image=article.image or '',
+                                       source=article.source.name if article.source else 'News Source',
+                                       published=article.publishedAt or '',
+                                       original_url=article.url or ''
+                                   ) }}"
+                                   data-i18n="readFullNews">
+                                    Read Full News →
+                                </a>
 
-                </article>
+                                {% if article.url %}
+                                    <button type="button"
+                                            class="bookmark-btn"
+                                            data-title="{{ article.title }}"
+                                            data-url="{{ article.url }}"
+                                            data-image="{{ article.image or '' }}"
+                                            data-description="{{ article.description or '' }}"
+                                            data-i18n="saveNews">
+                                        ♡ Save News
+                                    </button>
+                                {% endif %}
+
+                            </div>
+                        </div>
+                    </article>
 
                 {% else %}
 
                     {% if not error_message %}
-                    <p>No news articles available in this category right now.</p>
+                        <p class="empty-message" data-i18n="noArticles">
+                            No news articles available in this category right now.
+                        </p>
                     {% endif %}
 
                 {% endfor %}
 
             </div>
-
         </section>
 
     </main>
 
     <footer>
+        <strong>NEWS HUB.</strong>
+        <p data-i18n="tagline">Your Daily Source of Latest News</p>
         <p>© 2026 News Hub | Built with Python and Flask</p>
     </footer>
 
+    <!-- SEARCH AND BOOKMARK JAVASCRIPT -->
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- LANGUAGE AND THEME JAVASCRIPT -->
+
+    <script>
+    (() => {
+        "use strict";
+
+        const translations = {
+
+            en: {
+                tagline:"Your Daily Source of Latest News",
+                topline:"INDEPENDENT NEWS DISCOVERY · INDIA & WORLD",
+                brandline:"THE WORLD, IN FOCUS",
+                home:"Home", allNews:"All News", latestHeading:"Latest News",
+                technology:"Technology", sports:"Sports", business:"Business",
+                entertainment:"Entertainment", bookmarks:"♥ My Bookmarks",
+                liveTV:"🔴 Live TV", liveTVHeading:"🔴 India News Live TV",
+                liveTVSubtitle:"Watch official news broadcasters live.",
+                officialChannels:"OFFICIAL CHANNELS",
+                officialBroadcast:"OFFICIAL BROADCAST",
+                watchLive:"▶ Watch Live",
+                noLiveChannels:"No official live channels available.",
+                eyebrow:"YOUR WORLD. YOUR NEWS.", newsWord:"News",
+                welcomeDescription:"Explore the latest headlines, trending stories and updates from India and around the world.",
+                exploreNews:"Explore News ↓", savedStories:"♥ Saved Stories",
+                trendingTitle:"🔥 Trending News",
+                trendingSubtitle:"Top headlines you should not miss.",
+                popularNow:"POPULAR NOW", topTrending:"TOP TRENDING",
+                readStory:"Read Story →", saveNews:"♡ Save News",
+                noTrending:"No trending news available right now.",
+                imageUnavailable:"Image not available",
+                searchPlaceholder:"Search news by topic...",
+                searchButton:"Search", allLatestTitle:"📰 All Latest News",
+                allLatestSubtitle:"Fresh stories selected for you.",
+                updatedDaily:"UPDATED DAILY", sourceLabel:"Source:",
+                readFullNews:"Read Full News →",
+                noArticles:"No news articles available in this category right now.",
+                dark:"🌙 Dark", light:"☀️ Light"
+            },
+
+            hi: {
+                tagline:"ताज़ा खबरों का आपका दैनिक स्रोत",
+                topline:"स्वतंत्र समाचार · भारत और दुनिया",
+                brandline:"दुनिया की हर अहम खबर",
+                home:"होम", allNews:"सभी खबरें", latestHeading:"ताज़ा खबरें",
+                technology:"टेक्नोलॉजी", sports:"खेल", business:"व्यापार",
+                entertainment:"मनोरंजन", bookmarks:"♥ मेरी पसंदीदा खबरें",
+                liveTV:"🔴 लाइव टीवी", liveTVHeading:"🔴 भारत लाइव न्यूज़ टीवी",
+                liveTVSubtitle:"आधिकारिक समाचार चैनल लाइव देखें।",
+                officialChannels:"आधिकारिक चैनल",
+                officialBroadcast:"आधिकारिक प्रसारण",
+                watchLive:"▶ लाइव देखें",
+                noLiveChannels:"कोई आधिकारिक लाइव चैनल उपलब्ध नहीं है।",
+                eyebrow:"आपकी दुनिया। आपकी खबरें।", newsWord:"समाचार",
+                welcomeDescription:"भारत और दुनिया की ताज़ा खबरें और महत्वपूर्ण अपडेट पढ़ें।",
+                exploreNews:"खबरें देखें ↓", savedStories:"♥ सेव की गई खबरें",
+                trendingTitle:"🔥 ट्रेंडिंग खबरें",
+                trendingSubtitle:"वे महत्वपूर्ण खबरें जिन्हें आपको मिस नहीं करना चाहिए।",
+                popularNow:"अभी लोकप्रिय", topTrending:"टॉप ट्रेंडिंग",
+                readStory:"पूरी खबर पढ़ें →", saveNews:"♡ खबर सेव करें",
+                noTrending:"अभी कोई ट्रेंडिंग खबर उपलब्ध नहीं है।",
+                imageUnavailable:"तस्वीर उपलब्ध नहीं है",
+                searchPlaceholder:"विषय के अनुसार खबरें खोजें...",
+                searchButton:"खोजें", allLatestTitle:"📰 सभी ताज़ा खबरें",
+                allLatestSubtitle:"आपके लिए चुनी गई ताज़ा खबरें।",
+                updatedDaily:"रोज़ अपडेट", sourceLabel:"स्रोत:",
+                readFullNews:"पूरी खबर पढ़ें →",
+                noArticles:"इस श्रेणी में अभी कोई खबर उपलब्ध नहीं है।",
+                dark:"🌙 डार्क", light:"☀️ लाइट"
+            },
+
+            bn: {
+                tagline:"আপনার প্রতিদিনের সর্বশেষ খবরের উৎস",
+                topline:"স্বাধীন সংবাদ · ভারত ও বিশ্ব",
+                brandline:"বিশ্বের খবর এক নজরে",
+                home:"হোম", allNews:"সব খবর", latestHeading:"সর্বশেষ খবর",
+                technology:"প্রযুক্তি", sports:"খেলাধুলা", business:"ব্যবসা",
+                entertainment:"বিনোদন", bookmarks:"♥ বুকমার্ক",
+                liveTV:"🔴 লাইভ টিভি", liveTVHeading:"🔴 ভারতের লাইভ সংবাদ",
+                liveTVSubtitle:"অফিসিয়াল সংবাদ চ্যানেল সরাসরি দেখুন।",
+                officialChannels:"অফিসিয়াল চ্যানেল",
+                officialBroadcast:"অফিসিয়াল সম্প্রচার",
+                watchLive:"▶ সরাসরি দেখুন",
+                noLiveChannels:"কোনো অফিসিয়াল লাইভ চ্যানেল নেই।",
+                eyebrow:"আপনার বিশ্ব। আপনার খবর।", newsWord:"সংবাদ",
+                welcomeDescription:"ভারত ও বিশ্বের সর্বশেষ খবর পড়ুন।",
+                exploreNews:"খবর দেখুন ↓", savedStories:"♥ সংরক্ষিত খবর",
+                trendingTitle:"🔥 ট্রেন্ডিং খবর",
+                trendingSubtitle:"গুরুত্বপূর্ণ শিরোনামগুলি মিস করবেন না।",
+                popularNow:"এখন জনপ্রিয়", topTrending:"শীর্ষ ট্রেন্ডিং",
+                readStory:"খবর পড়ুন →", saveNews:"♡ খবর সংরক্ষণ",
+                noTrending:"এই মুহূর্তে ট্রেন্ডিং খবর নেই।",
+                imageUnavailable:"ছবি পাওয়া যায়নি",
+                searchPlaceholder:"বিষয় অনুযায়ী খবর খুঁজুন...",
+                searchButton:"খুঁজুন", allLatestTitle:"📰 সব সর্বশেষ খবর",
+                allLatestSubtitle:"আপনার জন্য বাছাই করা খবর।",
+                updatedDaily:"প্রতিদিন আপডেট", sourceLabel:"সূত্র:",
+                readFullNews:"সম্পূর্ণ খবর পড়ুন →",
+                noArticles:"এই বিভাগে এখন কোনো খবর নেই。",
+                dark:"🌙 ডার্ক", light:"☀️ লাইট"
+            },
+
+            ta: {
+                tagline:"உங்கள் தினசரி செய்திகளின் ஆதாரம்",
+                topline:"செய்திகள் · இந்தியா மற்றும் உலகம்",
+                brandline:"உலகச் செய்திகள் ஒரே இடத்தில்",
+                home:"முகப்பு", allNews:"அனைத்து செய்திகள்",
+                latestHeading:"சமீபத்திய செய்திகள்",
+                technology:"தொழில்நுட்பம்", sports:"விளையாட்டு",
+                business:"வணிகம்", entertainment:"பொழுதுபோக்கு",
+                bookmarks:"♥ சேமித்தவை",
+                liveTV:"🔴 நேரலை டிவி",
+                liveTVHeading:"🔴 இந்திய நேரலை செய்திகள்",
+                liveTVSubtitle:"அதிகாரப்பூர்வ செய்தி சேனல்களை நேரலையில் பாருங்கள்.",
+                officialChannels:"அதிகாரப்பூர்வ சேனல்கள்",
+                officialBroadcast:"அதிகாரப்பூர்வ ஒளிபரப்பு",
+                watchLive:"▶ நேரலையில் பார்க்க",
+                noLiveChannels:"அதிகாரப்பூர்வ நேரலை சேனல்கள் இல்லை.",
+                eyebrow:"உங்கள் உலகம். உங்கள் செய்திகள்.",
+                newsWord:"செய்திகள்",
+                welcomeDescription:"இந்தியா மற்றும் உலகின் சமீபத்திய செய்திகளைப் படியுங்கள்.",
+                exploreNews:"செய்திகளைப் பாருங்கள் ↓",
+                savedStories:"♥ சேமித்த செய்திகள்",
+                trendingTitle:"🔥 பிரபலமான செய்திகள்",
+                trendingSubtitle:"நீங்கள் தவறவிடக்கூடாத முக்கிய செய்திகள்.",
+                popularNow:"இப்போது பிரபலம்", topTrending:"முக்கிய செய்திகள்",
+                readStory:"செய்தியைப் படிக்கவும் →", saveNews:"♡ சேமிக்கவும்",
+                noTrending:"தற்போது பிரபலமான செய்திகள் இல்லை.",
+                imageUnavailable:"படம் கிடைக்கவில்லை",
+                searchPlaceholder:"செய்திகளைத் தேடுங்கள்...",
+                searchButton:"தேடுக",
+                allLatestTitle:"📰 அனைத்து சமீபத்திய செய்திகள்",
+                allLatestSubtitle:"உங்களுக்காகத் தேர்ந்தெடுக்கப்பட்ட செய்திகள்.",
+                updatedDaily:"தினசரி புதுப்பிப்பு", sourceLabel:"ஆதாரம்:",
+                readFullNews:"முழுச் செய்தியைப் படிக்கவும் →",
+                noArticles:"இந்தப் பிரிவில் தற்போது செய்திகள் இல்லை.",
+                dark:"🌙 இருள்", light:"☀️ ஒளி"
+            },
+
+            te: {
+                tagline:"మీ రోజువారీ తాజా వార్తల వేదిక",
+                topline:"స్వతంత్ర వార్తలు · భారత్ మరియు ప్రపంచం",
+                brandline:"ప్రపంచ వార్తలు ఒకే చోట",
+                home:"హోమ్", allNews:"అన్ని వార్తలు", latestHeading:"తాజా వార్తలు",
+                technology:"సాంకేతికత", sports:"క్రీడలు", business:"వ్యాపారం",
+                entertainment:"వినోదం", bookmarks:"♥ సేవ్ చేసినవి",
+                liveTV:"🔴 లైవ్ టీవీ",
+                liveTVHeading:"🔴 భారత ప్రత్యక్ష వార్తలు",
+                liveTVSubtitle:"అధికారిక వార్తా ఛానెల్‌లను ప్రత్యక్షంగా చూడండి.",
+                officialChannels:"అధికారిక ఛానెల్‌లు",
+                officialBroadcast:"అధికారిక ప్రసారం",
+                watchLive:"▶ ప్రత్యక్షంగా చూడండి",
+                noLiveChannels:"అధికారిక లైవ్ ఛానెల్‌లు అందుబాటులో లేవు.",
+                eyebrow:"మీ ప్రపంచం. మీ వార్తలు.", newsWord:"వార్తలు",
+                welcomeDescription:"భారత్ మరియు ప్రపంచంలోని తాజా వార్తలను చదవండి.",
+                exploreNews:"వార్తలు చూడండి ↓", savedStories:"♥ సేవ్ చేసిన వార్తలు",
+                trendingTitle:"🔥 ట్రెండింగ్ వార్తలు",
+                trendingSubtitle:"మీరు మిస్ కాకూడని ముఖ్యమైన వార్తలు.",
+                popularNow:"ఇప్పుడు ప్రాచుర్యంలో", topTrending:"టాప్ ట్రెండింగ్",
+                readStory:"వార్త చదవండి →", saveNews:"♡ సేవ్ చేయండి",
+                noTrending:"ప్రస్తుతం ట్రెండింగ్ వార్తలు లేవు.",
+                imageUnavailable:"చిత్రం అందుబాటులో లేదు",
+                searchPlaceholder:"వార్తలు వెతకండి...",
+                searchButton:"వెతకండి", allLatestTitle:"📰 తాజా వార్తలన్నీ",
+                allLatestSubtitle:"మీ కోసం ఎంపిక చేసిన తాజా వార్తలు.",
+                updatedDaily:"రోజువారీ నవీకరణ", sourceLabel:"మూలం:",
+                readFullNews:"పూర్తి వార్త చదవండి →",
+                noArticles:"ఈ విభాగంలో ప్రస్తుతం వార్తలు లేవు.",
+                dark:"🌙 డార్క్", light:"☀️ లైట్"
+            },
+
+            mr: {
+                tagline:"ताज्या बातम्यांचा तुमचा दैनिक स्रोत",
+                topline:"स्वतंत्र बातम्या · भारत आणि जग",
+                brandline:"जगातील बातम्या एका ठिकाणी",
+                home:"मुख्यपृष्ठ", allNews:"सर्व बातम्या",
+                latestHeading:"ताज्या बातम्या",
+                technology:"तंत्रज्ञान", sports:"क्रीडा",
+                business:"व्यवसाय", entertainment:"मनोरंजन",
+                bookmarks:"♥ जतन केलेल्या बातम्या",
+                liveTV:"🔴 लाईव्ह टीव्ही",
+                liveTVHeading:"🔴 भारत लाईव्ह न्यूज",
+                liveTVSubtitle:"अधिकृत वृत्तवाहिन्या थेट पाहा.",
+                officialChannels:"अधिकृत चॅनेल",
+                officialBroadcast:"अधिकृत प्रसारण",
+                watchLive:"▶ थेट पाहा",
+                noLiveChannels:"अधिकृत लाईव्ह चॅनेल उपलब्ध नाहीत.",
+                eyebrow:"तुमचे जग. तुमच्या बातम्या.", newsWord:"बातम्या",
+                welcomeDescription:"भारत आणि जगातील ताज्या बातम्या वाचा.",
+                exploreNews:"बातम्या पाहा ↓", savedStories:"♥ जतन केलेल्या बातम्या",
+                trendingTitle:"🔥 ट्रेंडिंग बातम्या",
+                trendingSubtitle:"तुम्ही चुकवू नयेत अशा महत्त्वाच्या बातम्या.",
+                popularNow:"आत्ता लोकप्रिय", topTrending:"टॉप ट्रेंडिंग",
+                readStory:"बातमी वाचा →", saveNews:"♡ बातमी जतन करा",
+                noTrending:"सध्या ट्रेंडिंग बातम्या उपलब्ध नाहीत.",
+                imageUnavailable:"प्रतिमा उपलब्ध नाही",
+                searchPlaceholder:"बातम्या शोधा...",
+                searchButton:"शोधा", allLatestTitle:"📰 सर्व ताज्या बातम्या",
+                allLatestSubtitle:"तुमच्यासाठी निवडलेल्या बातम्या.",
+                updatedDaily:"दररोज अपडेट", sourceLabel:"स्रोत:",
+                readFullNews:"पूर्ण बातमी वाचा →",
+                noArticles:"या विभागात सध्या बातम्या उपलब्ध नाहीत.",
+                dark:"🌙 डार्क", light:"☀️ लाईट"
+            },
+
+            gu: {
+                tagline:"તમારા દૈનિક તાજા સમાચારનું માધ્યમ",
+                topline:"સ્વતંત્ર સમાચાર · ભારત અને વિશ્વ",
+                brandline:"વિશ્વના સમાચાર એક જ જગ્યાએ",
+                home:"હોમ", allNews:"બધા સમાચાર", latestHeading:"તાજા સમાચાર",
+                technology:"ટેકનોલોજી", sports:"રમતગમત",
+                business:"વ્યવસાય", entertainment:"મનોરંજન",
+                bookmarks:"♥ સાચવેલા સમાચાર",
+                liveTV:"🔴 લાઈવ ટીવી",
+                liveTVHeading:"🔴 ભારત લાઈવ ન્યૂઝ",
+                liveTVSubtitle:"અધિકૃત સમાચાર ચેનલો લાઈવ જુઓ.",
+                officialChannels:"અધિકૃત ચેનલો",
+                officialBroadcast:"અધિકૃત પ્રસારણ",
+                watchLive:"▶ લાઈવ જુઓ",
+                noLiveChannels:"કોઈ અધિકૃત લાઈવ ચેનલ ઉપલબ્ધ નથી.",
+                eyebrow:"તમારી દુનિયા. તમારા સમાચાર.", newsWord:"સમાચાર",
+                welcomeDescription:"ભારત અને વિશ્વના તાજા સમાચાર વાંચો.",
+                exploreNews:"સમાચાર જુઓ ↓", savedStories:"♥ સાચવેલા સમાચાર",
+                trendingTitle:"🔥 ટ્રેન્ડિંગ સમાચાર",
+                trendingSubtitle:"મહત્વપૂર્ણ સમાચાર ચૂકી ન જશો.",
+                popularNow:"હાલ લોકપ્રિય", topTrending:"ટોપ ટ્રેન્ડિંગ",
+                readStory:"સમાચાર વાંચો →", saveNews:"♡ સમાચાર સાચવો",
+                noTrending:"હાલમાં ટ્રેન્ડિંગ સમાચાર ઉપલબ્ધ નથી.",
+                imageUnavailable:"છબી ઉપલબ્ધ નથી",
+                searchPlaceholder:"સમાચાર શોધો...",
+                searchButton:"શોધો", allLatestTitle:"📰 બધા તાજા સમાચાર",
+                allLatestSubtitle:"તમારા માટે પસંદ કરેલા તાજા સમાચાર.",
+                updatedDaily:"દરરોજ અપડેટ", sourceLabel:"સ્ત્રોત:",
+                readFullNews:"સંપૂર્ણ સમાચાર વાંચો →",
+                noArticles:"આ વિભાગમાં હાલમાં સમાચાર ઉપલબ્ધ નથી.",
+                dark:"🌙 ડાર્ક", light:"☀️ લાઇટ"
+            },
+
+            kn: {
+                tagline:"ನಿಮ್ಮ ದೈನಂದಿನ ತಾಜಾ ಸುದ್ದಿಗಳ ಮೂಲ",
+                topline:"ಸ್ವತಂತ್ರ ಸುದ್ದಿ · ಭಾರತ ಮತ್ತು ಜಗತ್ತು",
+                brandline:"ವಿಶ್ವದ ಸುದ್ದಿಗಳು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ",
+                home:"ಮುಖಪುಟ", allNews:"ಎಲ್ಲಾ ಸುದ್ದಿ",
+                latestHeading:"ಇತ್ತೀಚಿನ ಸುದ್ದಿ",
+                technology:"ತಂತ್ರಜ್ಞಾನ", sports:"ಕ್ರೀಡೆ",
+                business:"ವ್ಯಾಪಾರ", entertainment:"ಮನರಂಜನೆ",
+                bookmarks:"♥ ಉಳಿಸಿದ ಸುದ್ದಿಗಳು",
+                liveTV:"🔴 ಲೈವ್ ಟಿವಿ",
+                liveTVHeading:"🔴 ಭಾರತ ಲೈವ್ ಸುದ್ದಿ",
+                liveTVSubtitle:"ಅಧಿಕೃತ ಸುದ್ದಿ ವಾಹಿನಿಗಳನ್ನು ನೇರವಾಗಿ ವೀಕ್ಷಿಸಿ.",
+                officialChannels:"ಅಧಿಕೃತ ಚಾನೆಲ್‌ಗಳು",
+                officialBroadcast:"ಅಧಿಕೃತ ಪ್ರಸಾರ",
+                watchLive:"▶ ನೇರವಾಗಿ ವೀಕ್ಷಿಸಿ",
+                noLiveChannels:"ಅಧಿಕೃತ ಲೈವ್ ಚಾನೆಲ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ.",
+                eyebrow:"ನಿಮ್ಮ ಜಗತ್ತು. ನಿಮ್ಮ ಸುದ್ದಿ.", newsWord:"ಸುದ್ದಿ",
+                welcomeDescription:"ಭಾರತ ಮತ್ತು ಜಗತ್ತಿನ ಇತ್ತೀಚಿನ ಸುದ್ದಿಗಳನ್ನು ಓದಿ.",
+                exploreNews:"ಸುದ್ದಿಗಳನ್ನು ನೋಡಿ ↓", savedStories:"♥ ಉಳಿಸಿದ ಸುದ್ದಿಗಳು",
+                trendingTitle:"🔥 ಟ್ರೆಂಡಿಂಗ್ ಸುದ್ದಿ",
+                trendingSubtitle:"ನೀವು ತಪ್ಪಿಸಿಕೊಳ್ಳಬಾರದ ಪ್ರಮುಖ ಸುದ್ದಿಗಳು.",
+                popularNow:"ಈಗ ಜನಪ್ರಿಯ", topTrending:"ಟಾಪ್ ಟ್ರೆಂಡಿಂಗ್",
+                readStory:"ಸುದ್ದಿ ಓದಿ →", saveNews:"♡ ಉಳಿಸಿ",
+                noTrending:"ಪ್ರಸ್ತುತ ಟ್ರೆಂಡಿಂಗ್ ಸುದ್ದಿ ಲಭ್ಯವಿಲ್ಲ.",
+                imageUnavailable:"ಚಿತ್ರ ಲಭ್ಯವಿಲ್ಲ",
+                searchPlaceholder:"ಸುದ್ದಿ ಹುಡುಕಿ...",
+                searchButton:"ಹುಡುಕಿ", allLatestTitle:"📰 ಎಲ್ಲಾ ಇತ್ತೀಚಿನ ಸುದ್ದಿ",
+                allLatestSubtitle:"ನಿಮಗಾಗಿ ಆಯ್ಕೆ ಮಾಡಿದ ಸುದ್ದಿಗಳು.",
+                updatedDaily:"ಪ್ರತಿದಿನ ನವೀಕರಣ", sourceLabel:"ಮೂಲ:",
+                readFullNews:"ಪೂರ್ಣ ಸುದ್ದಿ ಓದಿ →",
+                noArticles:"ಈ ವಿಭಾಗದಲ್ಲಿ ಪ್ರಸ್ತುತ ಸುದ್ದಿ ಲಭ್ಯವಿಲ್ಲ.",
+                dark:"🌙 ಡಾರ್ಕ್", light:"☀️ ಲೈಟ್"
+            },
+
+            ml: {
+                tagline:"നിങ്ങളുടെ ദൈനംദിന വാർത്തകളുടെ ഉറവിടം",
+                topline:"സ്വതന്ത്ര വാർത്തകൾ · ഇന്ത്യയും ലോകവും",
+                brandline:"ലോക വാർത്തകൾ ഒരിടത്ത്",
+                home:"ഹോം", allNews:"എല്ലാ വാർത്തകളും",
+                latestHeading:"പുതിയ വാർത്തകൾ",
+                technology:"സാങ്കേതികവിദ്യ", sports:"കായികം",
+                business:"ബിസിനസ്", entertainment:"വിനോദം",
+                bookmarks:"♥ സംരക്ഷിച്ച വാർത്തകൾ",
+                liveTV:"🔴 ലൈവ് ടിവി",
+                liveTVHeading:"🔴 ഇന്ത്യ ലൈവ് വാർത്തകൾ",
+                liveTVSubtitle:"ഔദ്യോഗിക വാർത്താ ചാനലുകൾ തത്സമയം കാണുക.",
+                officialChannels:"ഔദ്യോഗിക ചാനലുകൾ",
+                officialBroadcast:"ഔദ്യോഗിക സംപ്രേഷണം",
+                watchLive:"▶ തത്സമയം കാണുക",
+                noLiveChannels:"ഔദ്യോഗിക ലൈവ് ചാനലുകൾ ലഭ്യമല്ല.",
+                eyebrow:"നിങ്ങളുടെ ലോകം. നിങ്ങളുടെ വാർത്തകൾ.",
+                newsWord:"വാർത്തകൾ",
+                welcomeDescription:"ഇന്ത്യയിലെയും ലോകത്തെയും പുതിയ വാർത്തകൾ വായിക്കൂ.",
+                exploreNews:"വാർത്തകൾ കാണുക ↓",
+                savedStories:"♥ സംരക്ഷിച്ച വാർത്തകൾ",
+                trendingTitle:"🔥 ട്രെൻഡിംഗ് വാർത്തകൾ",
+                trendingSubtitle:"നിങ്ങൾ നഷ്ടപ്പെടുത്തരുതാത്ത പ്രധാന വാർത്തകൾ.",
+                popularNow:"ഇപ്പോൾ ജനപ്രിയം", topTrending:"മികച്ച ട്രെൻഡിംഗ്",
+                readStory:"വാർത്ത വായിക്കുക →", saveNews:"♡ സംരക്ഷിക്കുക",
+                noTrending:"ഇപ്പോൾ ട്രെൻഡിംഗ് വാർത്തകളില്ല.",
+                imageUnavailable:"ചിത്രം ലഭ്യമല്ല",
+                searchPlaceholder:"വാർത്തകൾ തിരയുക...",
+                searchButton:"തിരയുക",
+                allLatestTitle:"📰 എല്ലാ പുതിയ വാർത്തകളും",
+                allLatestSubtitle:"നിങ്ങൾക്കായി തിരഞ്ഞെടുത്ത വാർത്തകൾ.",
+                updatedDaily:"ദിവസേന പുതുക്കുന്നു", sourceLabel:"ഉറവിടം:",
+                readFullNews:"പൂർണ്ണ വാർത്ത വായിക്കുക →",
+                noArticles:"ഈ വിഭാഗത്തിൽ ഇപ്പോൾ വാർത്തകളില്ല.",
+                dark:"🌙 ഡാർക്ക്", light:"☀️ ലൈറ്റ്"
+            },
+
+            pa: {
+                tagline:"ਤੁਹਾਡੀਆਂ ਰੋਜ਼ਾਨਾ ਤਾਜ਼ਾ ਖ਼ਬਰਾਂ ਦਾ ਸਰੋਤ",
+                topline:"ਸੁਤੰਤਰ ਖ਼ਬਰਾਂ · ਭਾਰਤ ਅਤੇ ਦੁਨੀਆ",
+                brandline:"ਦੁਨੀਆ ਦੀਆਂ ਖ਼ਬਰਾਂ ਇੱਕ ਥਾਂ",
+                home:"ਮੁੱਖ ਪੰਨਾ", allNews:"ਸਾਰੀਆਂ ਖ਼ਬਰਾਂ",
+                latestHeading:"ਤਾਜ਼ਾ ਖ਼ਬਰਾਂ",
+                technology:"ਤਕਨਾਲੋਜੀ", sports:"ਖੇਡਾਂ",
+                business:"ਕਾਰੋਬਾਰ", entertainment:"ਮਨੋਰੰਜਨ",
+                bookmarks:"♥ ਸੰਭਾਲੀਆਂ ਖ਼ਬਰਾਂ",
+                liveTV:"🔴 ਲਾਈਵ ਟੀਵੀ",
+                liveTVHeading:"🔴 ਭਾਰਤ ਲਾਈਵ ਖ਼ਬਰਾਂ",
+                liveTVSubtitle:"ਅਧਿਕਾਰਤ ਖ਼ਬਰਾਂ ਦੇ ਚੈਨਲ ਸਿੱਧੇ ਦੇਖੋ।",
+                officialChannels:"ਅਧਿਕਾਰਤ ਚੈਨਲ",
+                officialBroadcast:"ਅਧਿਕਾਰਤ ਪ੍ਰਸਾਰਣ",
+                watchLive:"▶ ਲਾਈਵ ਦੇਖੋ",
+                noLiveChannels:"ਕੋਈ ਅਧਿਕਾਰਤ ਲਾਈਵ ਚੈਨਲ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
+                eyebrow:"ਤੁਹਾਡੀ ਦੁਨੀਆ। ਤੁਹਾਡੀਆਂ ਖ਼ਬਰਾਂ।",
+                newsWord:"ਖ਼ਬਰਾਂ",
+                welcomeDescription:"ਭਾਰਤ ਅਤੇ ਦੁਨੀਆ ਦੀਆਂ ਤਾਜ਼ਾ ਖ਼ਬਰਾਂ ਪੜ੍ਹੋ।",
+                exploreNews:"ਖ਼ਬਰਾਂ ਵੇਖੋ ↓", savedStories:"♥ ਸੰਭਾਲੀਆਂ ਖ਼ਬਰਾਂ",
+                trendingTitle:"🔥 ਟ੍ਰੈਂਡਿੰਗ ਖ਼ਬਰਾਂ",
+                trendingSubtitle:"ਮਹੱਤਵਪੂਰਨ ਖ਼ਬਰਾਂ ਨੂੰ ਨਾ ਗੁਆਓ।",
+                popularNow:"ਹੁਣ ਪ੍ਰਸਿੱਧ", topTrending:"ਟੌਪ ਟ੍ਰੈਂਡਿੰਗ",
+                readStory:"ਖ਼ਬਰ ਪੜ੍ਹੋ →", saveNews:"♡ ਖ਼ਬਰ ਸੰਭਾਲੋ",
+                noTrending:"ਇਸ ਸਮੇਂ ਕੋਈ ਟ੍ਰੈਂਡਿੰਗ ਖ਼ਬਰ ਨਹੀਂ ਹੈ।",
+                imageUnavailable:"ਤਸਵੀਰ ਉਪਲਬਧ ਨਹੀਂ",
+                searchPlaceholder:"ਖ਼ਬਰਾਂ ਖੋਜੋ...",
+                searchButton:"ਖੋਜੋ",
+                allLatestTitle:"📰 ਸਾਰੀਆਂ ਤਾਜ਼ਾ ਖ਼ਬਰਾਂ",
+                allLatestSubtitle:"ਤੁਹਾਡੇ ਲਈ ਚੁਣੀਆਂ ਗਈਆਂ ਖ਼ਬਰਾਂ।",
+                updatedDaily:"ਰੋਜ਼ਾਨਾ ਅੱਪਡੇਟ", sourceLabel:"ਸਰੋਤ:",
+                readFullNews:"ਪੂਰੀ ਖ਼ਬਰ ਪੜ੍ਹੋ →",
+                noArticles:"ਇਸ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਇਸ ਵੇਲੇ ਕੋਈ ਖ਼ਬਰ ਨਹੀਂ ਹੈ।",
+                dark:"🌙 ਡਾਰਕ", light:"☀️ ਲਾਈਟ"
+            },
+
+            ur: {
+                tagline:"آپ کی روزانہ تازہ خبروں کا ذریعہ",
+                topline:"آزاد خبریں · ہندوستان اور دنیا",
+                brandline:"دنیا کی خبریں ایک جگہ",
+                home:"ہوم", allNews:"تمام خبریں",
+                latestHeading:"تازہ خبریں",
+                technology:"ٹیکنالوجی", sports:"کھیل",
+                business:"کاروبار", entertainment:"تفریح",
+                bookmarks:"♥ محفوظ خبریں",
+                liveTV:"🔴 لائیو ٹی وی",
+                liveTVHeading:"🔴 بھارت لائیو خبریں",
+                liveTVSubtitle:"سرکاری نیوز چینلز براہ راست دیکھیں۔",
+                officialChannels:"سرکاری چینلز",
+                officialBroadcast:"سرکاری نشریات",
+                watchLive:"▶ براہ راست دیکھیں",
+                noLiveChannels:"کوئی سرکاری لائیو چینل دستیاب نہیں۔",
+                eyebrow:"آپ کی دنیا۔ آپ کی خبریں۔", newsWord:"خبریں",
+                welcomeDescription:"ہندوستان اور دنیا کی تازہ ترین خبریں پڑھیں۔",
+                exploreNews:"خبریں دیکھیں ↓", savedStories:"♥ محفوظ خبریں",
+                trendingTitle:"🔥 مقبول خبریں",
+                trendingSubtitle:"اہم خبروں کو مت چھوڑیں۔",
+                popularNow:"ابھی مقبول", topTrending:"نمایاں خبریں",
+                readStory:"خبر پڑھیں →", saveNews:"♡ محفوظ کریں",
+                noTrending:"فی الحال کوئی مقبول خبر دستیاب نہیں۔",
+                imageUnavailable:"تصویر دستیاب نہیں",
+                searchPlaceholder:"خبریں تلاش کریں...",
+                searchButton:"تلاش کریں",
+                allLatestTitle:"📰 تمام تازہ خبریں",
+                allLatestSubtitle:"آپ کے لیے منتخب کردہ خبریں۔",
+                updatedDaily:"روزانہ اپ ڈیٹ", sourceLabel:"ذریعہ:",
+                readFullNews:"مکمل خبر پڑھیں →",
+                noArticles:"اس زمرے میں فی الحال کوئی خبر دستیاب نہیں۔",
+                dark:"🌙 ڈارک", light:"☀️ لائٹ"
+            },
+
+            es: {
+                tagline:"Tu fuente diaria de noticias",
+                topline:"NOTICIAS INDEPENDIENTES · INDIA Y EL MUNDO",
+                brandline:"EL MUNDO, EN FOCO",
+                home:"Inicio", allNews:"Todas las noticias",
+                latestHeading:"Últimas noticias",
+                technology:"Tecnología", sports:"Deportes",
+                business:"Negocios", entertainment:"Entretenimiento",
+                bookmarks:"♥ Mis favoritos",
+                liveTV:"🔴 TV en vivo",
+                liveTVHeading:"🔴 Noticias en vivo de India",
+                liveTVSubtitle:"Mira canales oficiales de noticias en directo.",
+                officialChannels:"CANALES OFICIALES",
+                officialBroadcast:"TRANSMISIÓN OFICIAL",
+                watchLive:"▶ Ver en vivo",
+                noLiveChannels:"No hay canales oficiales disponibles.",
+                eyebrow:"TU MUNDO. TUS NOTICIAS.", newsWord:"Noticias",
+                welcomeDescription:"Explora las últimas noticias de India y del mundo.",
+                exploreNews:"Explorar noticias ↓",
+                savedStories:"♥ Historias guardadas",
+                trendingTitle:"🔥 Noticias populares",
+                trendingSubtitle:"Los titulares que no debes perderte.",
+                popularNow:"POPULAR AHORA", topTrending:"MÁS DESTACADAS",
+                readStory:"Leer noticia →", saveNews:"♡ Guardar noticia",
+                noTrending:"No hay noticias populares disponibles.",
+                imageUnavailable:"Imagen no disponible",
+                searchPlaceholder:"Buscar noticias por tema...",
+                searchButton:"Buscar",
+                allLatestTitle:"📰 Todas las noticias recientes",
+                allLatestSubtitle:"Noticias seleccionadas para ti.",
+                updatedDaily:"ACTUALIZADO A DIARIO", sourceLabel:"Fuente:",
+                readFullNews:"Leer noticia completa →",
+                noArticles:"No hay noticias disponibles en esta categoría.",
+                dark:"🌙 Oscuro", light:"☀️ Claro"
+            },
+
+            fr: {
+                tagline:"Votre source quotidienne d'actualités",
+                topline:"ACTUALITÉS INDÉPENDANTES · INDE ET MONDE",
+                brandline:"LE MONDE EN PERSPECTIVE",
+                home:"Accueil", allNews:"Toutes les actualités",
+                latestHeading:"Dernières actualités",
+                technology:"Technologie", sports:"Sports",
+                business:"Économie", entertainment:"Divertissement",
+                bookmarks:"♥ Mes favoris",
+                liveTV:"🔴 TV en direct",
+                liveTVHeading:"🔴 Actualités en direct d’Inde",
+                liveTVSubtitle:"Regardez les chaînes officielles en direct.",
+                officialChannels:"CHAÎNES OFFICIELLES",
+                officialBroadcast:"DIFFUSION OFFICIELLE",
+                watchLive:"▶ Regarder en direct",
+                noLiveChannels:"Aucune chaîne officielle disponible.",
+                eyebrow:"VOTRE MONDE. VOS ACTUALITÉS.",
+                newsWord:"Actualités",
+                welcomeDescription:"Découvrez les dernières actualités d'Inde et du monde.",
+                exploreNews:"Explorer les actualités ↓",
+                savedStories:"♥ Articles enregistrés",
+                trendingTitle:"🔥 Actualités tendance",
+                trendingSubtitle:"Les titres à ne pas manquer.",
+                popularNow:"POPULAIRE MAINTENANT", topTrending:"À LA UNE",
+                readStory:"Lire l'article →", saveNews:"♡ Enregistrer",
+                noTrending:"Aucune actualité tendance disponible.",
+                imageUnavailable:"Image non disponible",
+                searchPlaceholder:"Rechercher des actualités par sujet...",
+                searchButton:"Rechercher",
+                allLatestTitle:"📰 Toutes les dernières actualités",
+                allLatestSubtitle:"Des articles sélectionnés pour vous.",
+                updatedDaily:"MIS À JOUR QUOTIDIENNEMENT",
+                sourceLabel:"Source :",
+                readFullNews:"Lire l'article complet →",
+                noArticles:"Aucune actualité disponible dans cette catégorie.",
+                dark:"🌙 Sombre", light:"☀️ Clair"
+            }
+        };
+
+        const languageSelect = document.getElementById("languageSelect");
+        const themeToggle = document.getElementById("themeToggle");
+
+        function applyLanguage(language) {
+            const words = translations[language] || translations.en;
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                const key = element.getAttribute("data-i18n");
+
+                if (words[key]) {
+                    element.textContent = words[key];
+                }
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+                const key = element.getAttribute("data-i18n-placeholder");
+
+                if (words[key]) {
+                    element.placeholder = words[key];
+                }
+            });
+
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
+
+            localStorage.setItem("newsHubLanguage", language);
+            updateThemeButton();
+        }
+
+        function applyTheme(theme) {
+            document.body.classList.toggle("dark-mode", theme === "dark");
+
+            localStorage.setItem("newsHubTheme", theme);
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            const language = localStorage.getItem("newsHubLanguage") || "en";
+            const words = translations[language] || translations.en;
+            const isDark = document.body.classList.contains("dark-mode");
+
+            if (themeToggle) {
+                themeToggle.textContent = isDark ? words.light : words.dark;
+            }
+        }
+
+        if (languageSelect) {
+            languageSelect.addEventListener("change", function() {
+                applyLanguage(this.value);
+            });
+        }
+
+        if (themeToggle) {
+            themeToggle.addEventListener("click", function() {
+                const isDark = document.body.classList.contains("dark-mode");
+
+                applyTheme(isDark ? "light" : "dark");
+            });
+        }
+
+        const savedLanguage = localStorage.getItem("newsHubLanguage") || "en";
+        const savedTheme = localStorage.getItem("newsHubTheme") || "light";
+
+        if (languageSelect) {
+            languageSelect.value = savedLanguage;
+        }
+
+        applyLanguage(savedLanguage);
+        applyTheme(savedTheme);
+
+    })();
+    </script>
 
 </body>
 </html>

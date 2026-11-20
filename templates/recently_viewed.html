@@ -243,11 +243,486 @@
                 localStorage.removeItem(STORAGE_KEY);
                 displayRecentArticles();
             }
+from flask import Flask, render_template, request, jsonify
+import requests
+import os
+import time
+from dotenv import load_dotenv
+
+app = Flask(__name__)
+load_dotenv()
+
+GNEWS_API_KEY = os.getenv("GNEWS_API_KEY")
+YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")
+
+CATEGORIES = {
+    "technology": "technology",
+    "sports": "sports",
+    "business": "business",
+    "entertainment": "entertainment"
+}
+
+YOUTUBE_API = "https://www.googleapis.com/youtube/v3"
+
+# Only these official news channels are allowed in Live TV.
+OFFICIAL_NEWS_CHANNELS = {
+    "@aajtak": "Aaj Tak",
+    "@abpnews": "ABP News",
+    "@DDnews": "DD News",
+    "@ndtvindia": "NDTV India",
+    "@indiatv": "India TV",
+    "@ZeeNews": "Zee News",
+    "@news18india": "News18 India",
+    "@RepublicBharat": "Republic Bharat",
+    "@TV9Bharatvarsh": "TV9 Bharatvarsh"
+}
+
+VIDEO_CACHE = {
+    "data": None,
+    "expires": 0
+}
+
+CHANNEL_CACHE = {
+    "data": None,
+    "expires": 0
+}
+
+
+# =====================================
+# RESOLVE OFFICIAL CHANNEL IDS
+# =====================================
+
+def get_official_channel_ids():
+
+    current_time = time.time()
+
+    # Keep channel IDs cached for 24 hours.
+    if (
+        CHANNEL_CACHE["data"] is not None
+        and current_time < CHANNEL_CACHE["expires"]
+    ):
+        return CHANNEL_CACHE["data"], None
+
+    if not YOUTUBE_API_KEY:
+        return {}, "YouTube API key missing in .env file."
+
+    channel_ids = {}
+
+    try:
+
+        for handle, channel_name in OFFICIAL_NEWS_CHANNELS.items():
+
+            response = requests.get(
+                f"{YOUTUBE_API}/channels",
+                params={
+                    "part": "id,snippet",
+                    "forHandle": handle,
+                    "key": YOUTUBE_API_KEY
+                },
+                timeout=15
+            )
+
+            response.raise_for_status()
+
+            items = response.json().get("items", [])
+
+            if items:
+                channel_id = items[0].get("id")
+
+                if channel_id:
+                    channel_ids[channel_id] = channel_name
+
+        CHANNEL_CACHE["data"] = channel_ids
+        CHANNEL_CACHE["expires"] = current_time + 86400
+
+        return channel_ids, None
+
+    except requests.exceptions.RequestException as error:
+
+        app.logger.error(
+            "Official channel lookup failed: %s", error
+        )
+
+        return {}, "Unable to verify official news channels."
+
+
+# =====================================
+# FETCH YOUTUBE VIDEOS
+# =====================================
+
+def fetch_youtube_results(query, live=False):
+
+    if not YOUTUBE_API_KEY:
+        return [], "YouTube API key missing in .env file."
+
+    allowed_channels = {}
+
+    if live:
+
+        allowed_channels, channel_error = get_official_channel_ids()
+
+        if channel_error:
+            return [], channel_error
+
+        if not allowed_channels:
+            return [], "No official news channels could be verified."
+
+    params = {
+        "part": "snippet",
+        "q": query,
+        "type": "video",
+        "regionCode": "IN",
+        "relevanceLanguage": "en",
+        "videoEmbeddable": "true",
+        "maxResults": 50 if live else 12,
+        "key": YOUTUBE_API_KEY
+    }
+
+    if live:
+        params["eventType"] = "live"
+        params["order"] = "viewCount"
+    else:
+        params["order"] = "date"
+
+    try:
+
+        response = requests.get(
+            f"{YOUTUBE_API}/search",
+            params=params,
+            timeout=20
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+        videos = []
+
+        for item in data.get("items", []):
+
+            video_id = item.get("id", {}).get("videoId")
+
+            if not video_id:
+                continue
+
+            snippet = item.get("snippet", {})
+            channel_id = snippet.get("channelId")
+
+            # IMPORTANT:
+            # Reject every live result that is not from
+            # our approved official news channel list.
+            if live and channel_id not in allowed_channels:
+                continue
+
+            thumbnails = snippet.get("thumbnails", {})
+
+            thumbnail = (
+                thumbnails.get("high", {}).get("url")
+                or thumbnails.get("medium", {}).get("url")
+                or thumbnails.get("default", {}).get("url")
+            )
+
+            videos.append({
+                "id": video_id,
+                "title": snippet.get("title", "News Video"),
+                "description": snippet.get("description", ""),
+                "channel": (
+                    allowed_channels.get(channel_id)
+                    if live
+                    else snippet.get("channelTitle", "News Channel")
+                ),
+                "thumbnail": thumbnail,
+                "published": snippet.get("publishedAt", ""),
+                "embed_url": (
+                    "https://www.youtube-nocookie.com/embed/"
+                    + video_id
+                ),
+                "watch_url": (
+                    "https://www.youtube.com/watch?v="
+                    + video_id
+                )
+            })
+
+        return videos, None
+
+    except requests.exceptions.RequestException as error:
+
+        app.logger.error(
+            "YouTube API request failed: %s", error
+        )
+
+        return [], "Unable to fetch YouTube videos. Check your API key and quota."
+
+    except (ValueError, KeyError) as error:
+
+        app.logger.error(
+            "YouTube response error: %s", error
+        )
+
+        return [], "Invalid response received from YouTube."
+
+
+# =====================================
+# VIDEO DATA + CACHE
+# =====================================
+
+def get_video_data():
+
+    current_time = time.time()
+
+    if (
+        VIDEO_CACHE["data"] is not None
+        and current_time < VIDEO_CACHE["expires"]
+    ):
+        return VIDEO_CACHE["data"]
+
+    # Latest news videos.
+    latest_videos, video_error = fetch_youtube_results(
+        "India news latest",
+        live=False
+    )
+
+    # Only live videos from approved news channels.
+    live_videos, live_error = fetch_youtube_results(
+        "news",
+        live=True
+    )
+
+    result = {
+        "latest_videos": latest_videos,
+        "live_videos": live_videos,
+        "video_error": video_error,
+        "live_error": live_error
+    }
+
+    VIDEO_CACHE["data"] = result
+    VIDEO_CACHE["expires"] = current_time + 600
+
+    return result
+
+
+# =====================================
+# HOME PAGE
+# =====================================
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
+# =====================================
+# NEWS PAGE
+# =====================================
+
+@app.route("/news")
+def news():
+
+    selected_category = request.args.get(
+        "category", "all"
+    ).lower()
+
+    selected_language = request.args.get(
+        "lang", "en"
+    ).lower()
+
+    if selected_language not in ("en", "hi"):
+        selected_language = "en"
+
+    articles = []
+    trending_articles = []
+    error_message = None
+
+    try:
+
+        if not GNEWS_API_KEY:
+            raise ValueError(
+                "GNEWS_API_KEY missing in .env file"
+            )
+
+        params = {
+            "country": "in",
+            "lang": selected_language,
+            "max": 10,
+            "apikey": GNEWS_API_KEY
+        }
+
+        if selected_category in CATEGORIES:
+            params["category"] = CATEGORIES[selected_category]
+        else:
+            selected_category = "all"
+
+        response = requests.get(
+            "https://gnews.io/api/v4/top-headlines",
+            params=params,
+            timeout=20
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        articles = data.get("articles", [])
+        trending_articles = articles[:3]
+
+    except requests.exceptions.RequestException as error:
+
+        error_message = (
+            "Unable to fetch news. Please check your API connection."
+        )
+
+        app.logger.error("GNews error: %s", error)
+
+    except ValueError as error:
+
+        error_message = str(error)
+
+        app.logger.error("Configuration error: %s", error)
+
+    return render_template(
+        "news.html",
+        articles=articles,
+        trending_articles=trending_articles,
+        error_message=error_message,
+        selected_category=selected_category,
+        selected_language=selected_language
+    )
+
+
+# =====================================
+# VIDEO NEWS + LIVE TV PAGE
+# =====================================
+
+@app.route("/videos")
+def videos():
+
+    video_data = get_video_data()
+
+    return render_template(
+        "videos.html",
+        latest_videos=video_data["latest_videos"],
+        live_videos=video_data["live_videos"],
+        video_error=video_data["video_error"],
+        live_error=video_data["live_error"]
+    )
+
+
+# =====================================
+# LIVE NEWS SEARCH API
+# =====================================
+
+@app.route("/api/search")
+def search_news():
+
+    query = request.args.get("q", "").strip()
+
+    language = request.args.get(
+        "lang", "en"
+    ).lower()
+
+    if len(query) < 2:
+        return jsonify({
+            "articles": [],
+            "error": "Please enter at least 2 characters."
+        }), 400
+
+    if language not in ("en", "hi"):
+        language = "en"
+
+    if not GNEWS_API_KEY:
+        return jsonify({
+            "articles": [],
+            "error": "GNews API key is not configured."
+        }), 503
+
+    try:
+
+        response = requests.get(
+            "https://gnews.io/api/v4/search",
+            params={
+                "q": query,
+                "country": "in",
+                "lang": language,
+                "max": 10,
+                "apikey": GNEWS_API_KEY
+            },
+            timeout=20
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        return jsonify({
+            "articles": data.get("articles", []),
+            "totalArticles": data.get("totalArticles", 0)
+        })
+
+    except requests.exceptions.RequestException as error:
+
+        app.logger.error(
+            "GNews search failed: %s", error
+        )
+
+        return jsonify({
+            "articles": [],
+            "error": "Unable to fetch search results. Please try again."
+        }), 502
+
+
+# =====================================
+# ARTICLE PAGE
+# =====================================
+
+@app.route("/article")
+def article():
+
+    article_data = {
+        "title": request.args.get("title", "News Article"),
+        "description": request.args.get("description", ""),
+        "content": request.args.get("content", ""),
+        "image": request.args.get("image", ""),
+        "source": request.args.get("source", "News Source"),
+        "published": request.args.get("published", ""),
+        "original_url": request.args.get("original_url", "")
+    }
+
+    return render_template(
+        "article.html",
+        article=article_data
+    )
+
+
+# =====================================
+# MY BOOKMARKS PAGE
+# =====================================
+
+@app.route("/bookmarks")
+def bookmarks():
+    return render_template("bookmarks.html")
+
+
+# =====================================
+# RECENTLY VIEWED PAGE
+# =====================================
+
+@app.route("/recently-viewed")
+def recently_viewed():
+    return render_template("recently_viewed.html")
+
+
+# =====================================
+# RUN APPLICATION
+# =====================================
+
+if __name__ == "__main__":
+
+    app.run(
+        debug=True,
+        host="127.0.0.1",
+        port=5000
+    )
+
 
         });
 
         displayRecentArticles();
     </script>
-
-</body>
-</html>

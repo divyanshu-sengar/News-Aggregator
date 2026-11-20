@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Live TV | News Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #080d18;
+            --surface: #111b2d;
+            --card: #152238;
+            --text: #f4f7ff;
+            --muted: #a2aec2;
+            --accent: #35a7ff;
+            --border: rgba(255,255,255,.09);
+        }
+
+        body.light {
+            --bg: #f3f6fb;
+            --surface: #ffffff;
+            --card: #ffffff;
+            --text: #152238;
+            --muted: #65738a;
+            --accent: #087bd5;
+            --border: rgba(0,0,0,.10);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .theme-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .hero {
+            padding: 55px 6% 40px;
+            background:
+                radial-gradient(circle at 80% 20%, #174b8050, transparent 35%),
+                var(--bg);
+        }
+
+        .hero small {
+            color: #ff4545;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin: 15px 0;
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 680px;
+        }
+
+        .container {
+            padding: 20px 6% 65px;
+        }
+
+        .section-heading {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(260px, 1fr)
+            );
+            gap: 22px;
+        }
+
+        .video-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            transition: .25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 255px;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .channel-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            background: linear-gradient(
+                135deg,
+                #087bd5,
+                #35a7ff
+            );
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .live-label {
+            display: inline-block;
+            color: #ff5555;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .video-card h3 {
+            font-size: 20px;
+            margin-bottom: 9px;
+        }
+
+        .language {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 14px;
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        .watch-btn {
+            display: block;
+            text-align: center;
+            padding: 13px 16px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .watch-btn:hover {
+            background: #087bd5;
+            transform: scale(1.02);
+        }
+
+        .notice {
+            margin-top: 30px;
+            padding: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+            .hero {
+                padding: 40px 5% 25px;
+            }
+
+            .container {
+                padding: 20px 5% 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        NEWS <span>HUB</span>
+    </div>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('news') }}">Latest News</a>
+        <a href="{{ url_for('videos') }}">Live TV</a>
+        <a href="{{ url_for('bookmarks') }}">Bookmarks</a>
+
+        <button class="theme-btn" onclick="toggleTheme()">
+            🌙 / ☀️
+        </button>
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <small>● OFFICIAL LIVE BROADCASTS</small>
+
+    <h1>India News Live TV</h1>
+
+    <p>
+        Watch news through official broadcaster websites.
+        Get access to live news coverage from trusted
+        Indian news organisations.
+    </p>
+
+</section>
+
+
+<main class="container">
+
+    <h2 class="section-heading">
+        Official News Channels
+    </h2>
+
+    <p class="section-description">
+        Select a channel below to open its official live
+        broadcast or streaming platform.
+    </p>
+
+
+    <div class="video-grid">
+
+        {% for channel in live_channels %}
+
+        <article class="video-card">
+
+            <div class="channel-icon">
+                {{ channel.name[0] }}
+            </div>
+
+            <span class="live-label">
+                ● OFFICIAL CHANNEL
+            </span>
+
+            <h3>{{ channel.name }}</h3>
+
+            <p class="language">
+                {{ channel.language }}
+            </p>
+
+            <p class="description">
+                {{ channel.description }}
+            </p>
+
+            <a
+                href="{{ channel.url }}"
+                class="watch-btn"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Watch Live ↗
+
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="notice">
+        <strong>Note:</strong>
+        News Hub links directly to official broadcaster
+        platforms. Video playback, availability, advertisements
+        and regional restrictions are controlled by the
+        respective broadcasters. Some channels may require
+        opening their official platform or selecting a channel
+        there.
+    </div>
+
+</main>
+
+
+<footer>
+    © 2026 News Hub | Official News Live TV
+</footer>
+
+
+<script>
+
+    function toggleTheme() {
+
+        document.body.classList.toggle("light");
+
+        localStorage.setItem(
+            "newsHubTheme",
+            document.body.classList.contains("light")
+                ? "light"
+                : "dark"
+        );
+    }
+
+    if (
+        localStorage.getItem("newsHubTheme") === "light"
+    ) {
+        document.body.classList.add("light");
+    }
+
+</script>
+
+</body>
+</html>

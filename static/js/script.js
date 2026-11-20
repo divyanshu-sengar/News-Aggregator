@@ -1,18 +1,43 @@
 
-// =====================================
-// NEWS HUB - COMPLETE JAVASCRIPT
-// =====================================
+/* =====================================================
+   NEWS HUB - COMPLETE JAVASCRIPT
+   Live Search | Theme | Bookmarks | Recently Viewed
+   ===================================================== */
+
+"use strict";
 
 console.log("News Hub JavaScript connected successfully!");
 
-// =====================================
-// DARK MODE
-// =====================================
+
+/* =====================================================
+   STORAGE HELPERS
+   ===================================================== */
+
+function getStorage(key, fallback = []) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch (error) {
+        console.error("Storage error:", error);
+        return fallback;
+    }
+}
+
+function setStorage(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+        console.error("Unable to save data:", error);
+    }
+}
+
+
+/* =====================================================
+   DARK / LIGHT MODE
+   ===================================================== */
 
 const themeToggle = document.getElementById("themeToggle");
 
 function applyTheme(theme) {
-
     document.documentElement.setAttribute("data-theme", theme);
 
     if (themeToggle) {
@@ -29,196 +54,288 @@ applyTheme(savedTheme);
 
 if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-
         const currentTheme =
             document.documentElement.getAttribute("data-theme");
 
         applyTheme(currentTheme === "dark" ? "light" : "dark");
-
     });
 }
 
 
-// =====================================
-// SEARCH NEWS
-// =====================================
+/* =====================================================
+   LANGUAGE SUPPORT FOUNDATION
+   ===================================================== */
+
+function getLanguage() {
+    const language = localStorage.getItem("newsHubLanguage") || "en";
+    return language === "hi" ? "hi" : "en";
+}
+
+
+/* =====================================================
+   LIVE NEWS SEARCH
+   ===================================================== */
 
 const searchInput = document.getElementById("searchInput");
 const searchButton = document.getElementById("searchButton");
 
-const newsCards = document.querySelectorAll(".news-card");
+let searchResultsContainer = document.getElementById("searchResults");
 
-function filterNews() {
+if (!searchResultsContainer && searchInput) {
+    searchResultsContainer = document.createElement("section");
+    searchResultsContainer.id = "searchResults";
+    searchResultsContainer.className = "all-news-section";
 
-    const searchText = searchInput
-        ? searchInput.value.trim().toLowerCase()
-        : "";
+    searchInput.closest(".search-container")
+        ?.insertAdjacentElement("afterend", searchResultsContainer);
+}
 
-    let visibleCount = 0;
+function showSearchMessage(message) {
+    if (!searchResultsContainer) return;
 
-    newsCards.forEach((card) => {
+    searchResultsContainer.innerHTML = "";
 
-        const cardText = card.innerText.toLowerCase();
+    const messageElement = document.createElement("p");
+    messageElement.className = "search-message";
+    messageElement.textContent = message;
 
-        if (cardText.includes(searchText)) {
-            card.style.display = "";
-            visibleCount++;
-        } else {
-            card.style.display = "none";
-        }
+    searchResultsContainer.appendChild(messageElement);
+}
 
-    });
+function createNewsCard(article) {
+    const card = document.createElement("article");
+    card.className = "news-card";
 
-    let noResults = document.getElementById("noResults");
+    if (article.image) {
+        const image = document.createElement("img");
 
-    if (!noResults && newsCards.length > 0) {
-        noResults = document.createElement("p");
-        noResults.id = "noResults";
-        noResults.textContent = "No matching news found.";
-        noResults.style.textAlign = "center";
-        noResults.style.margin = "20px";
+        image.className = "news-image";
+        image.src = article.image;
+        image.alt = article.title || "News image";
+        image.loading = "lazy";
 
-        document.querySelector(".news-container")
-            .appendChild(noResults);
+        image.onerror = () => {
+            image.style.display = "none";
+        };
+
+        card.appendChild(image);
     }
 
-    if (noResults) {
-        noResults.style.display =
-            visibleCount === 0 ? "block" : "none";
+    const category = document.createElement("span");
+    category.textContent = "SEARCH RESULT";
+    card.appendChild(category);
+
+    const title = document.createElement("h3");
+    title.textContent = article.title || "News Article";
+    card.appendChild(title);
+
+    const description = document.createElement("p");
+    description.textContent =
+        article.description || "Read the original story for more details.";
+    card.appendChild(description);
+
+    const source = document.createElement("small");
+    source.textContent =
+        "Source: " + (article.source?.name || "News Source");
+    card.appendChild(source);
+
+    const originalUrl = article.url || "";
+
+    if (originalUrl) {
+        const readLink = document.createElement("a");
+
+        const articleParams = new URLSearchParams({
+            title: article.title || "",
+            description: article.description || "",
+            content: article.content || "",
+            image: article.image || "",
+            source: article.source?.name || "News Source",
+            published: article.publishedAt || "",
+            original_url: originalUrl
+        });
+
+        readLink.href = "/article?" + articleParams.toString();
+        readLink.textContent = "Read Full News →";
+
+        card.appendChild(readLink);
+
+        const bookmarkButton = document.createElement("button");
+
+        bookmarkButton.type = "button";
+        bookmarkButton.className = "bookmark-btn";
+        bookmarkButton.dataset.title = article.title || "";
+        bookmarkButton.dataset.url = originalUrl;
+        bookmarkButton.dataset.image = article.image || "";
+        bookmarkButton.dataset.description = article.description || "";
+        bookmarkButton.textContent = "♡ Save News";
+
+        card.appendChild(bookmarkButton);
+    }
+
+    return card;
+}
+
+async function searchNews() {
+    if (!searchInput || !searchResultsContainer) return;
+
+    const query = searchInput.value.trim();
+
+    if (query.length < 2) {
+        showSearchMessage("Please enter at least 2 characters.");
+        return;
+    }
+
+    searchButton.disabled = true;
+    searchButton.textContent = "Searching...";
+
+    showSearchMessage("Fetching latest news...");
+
+    try {
+        const language = getLanguage();
+
+        const response = await fetch(
+            `/api/search?q=${encodeURIComponent(query)}&lang=${language}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Search failed.");
+        }
+
+        const articles = data.articles || [];
+
+        searchResultsContainer.innerHTML = "";
+
+        const heading = document.createElement("h2");
+        heading.textContent = `Search Results for "${query}"`;
+        searchResultsContainer.appendChild(heading);
+
+        if (articles.length === 0) {
+            showSearchMessage("No news found. Try another search.");
+            return;
+        }
+
+        const count = document.createElement("p");
+        count.textContent = `${articles.length} articles found`;
+        searchResultsContainer.appendChild(count);
+
+        const container = document.createElement("div");
+        container.className = "news-container";
+
+        articles.forEach(article => {
+            container.appendChild(createNewsCard(article));
+        });
+
+        searchResultsContainer.appendChild(container);
+
+        updateBookmarkButtons();
+
+        searchResultsContainer.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } catch (error) {
+        console.error("Search error:", error);
+        showSearchMessage(error.message || "Unable to search news.");
+    } finally {
+        searchButton.disabled = false;
+        searchButton.textContent = "Search";
     }
 }
 
 if (searchButton && searchInput) {
+    searchButton.addEventListener("click", searchNews);
 
-    searchButton.addEventListener("click", filterNews);
-
-    searchInput.addEventListener("keydown", (event) => {
+    searchInput.addEventListener("keydown", event => {
         if (event.key === "Enter") {
-            filterNews();
+            searchNews();
         }
     });
-
 }
 
 
-// =====================================
-// BOOKMARK STORAGE
-// =====================================
+/* =====================================================
+   BOOKMARK MANAGEMENT
+   ===================================================== */
 
 function getBookmarks() {
-
-    try {
-        return JSON.parse(
-            localStorage.getItem("newsHubBookmarks")
-        ) || [];
-    } catch (error) {
-        console.error("Unable to read bookmarks:", error);
-        return [];
-    }
-
+    return getStorage("newsHubBookmarks", []);
 }
 
 function saveBookmarks(bookmarks) {
-
-    localStorage.setItem(
-        "newsHubBookmarks",
-        JSON.stringify(bookmarks)
-    );
-
+    setStorage("newsHubBookmarks", bookmarks);
 }
 
-
-// =====================================
-// UPDATE BOOKMARK BUTTONS
-// =====================================
-
 function updateBookmarkButtons() {
-
     const bookmarks = getBookmarks();
 
-    document.querySelectorAll(".bookmark-btn").forEach((button) => {
-
+    document.querySelectorAll(".bookmark-btn").forEach(button => {
         const articleUrl = button.dataset.url;
 
         const isSaved = bookmarks.some(
-            (item) => item.url === articleUrl
+            article => article.url === articleUrl
         );
 
-        button.textContent = isSaved
-            ? "♥ Saved"
-            : "♡ Save News";
-
+        button.textContent = isSaved ? "♥ Saved" : "♡ Save News";
         button.classList.toggle("saved", isSaved);
-
     });
-
 }
 
 
-// =====================================
-// SAVE / REMOVE BOOKMARK
-// =====================================
+/* =====================================================
+   BOOKMARK BUTTON EVENTS
+   ===================================================== */
 
-document.querySelectorAll(".bookmark-btn").forEach((button) => {
+document.addEventListener("click", event => {
+    const button = event.target.closest(".bookmark-btn");
 
-    button.addEventListener("click", () => {
+    if (!button) return;
 
-        const article = {
-            title: button.dataset.title,
-            url: button.dataset.url,
-            image: button.dataset.image,
-            description:
-                button.closest("article").querySelector("p")?.innerText || ""
-        };
+    const article = {
+        title: button.dataset.title || "News Article",
+        url: button.dataset.url,
+        image: button.dataset.image || "",
+        description: button.dataset.description ||
+            button.closest("article")?.querySelector("p")?.textContent || ""
+    };
 
-        let bookmarks = getBookmarks();
+    if (!article.url) return;
 
-        const alreadySaved = bookmarks.some(
-            (item) => item.url === article.url
+    let bookmarks = getBookmarks();
+
+    const alreadySaved = bookmarks.some(
+        item => item.url === article.url
+    );
+
+    if (alreadySaved) {
+        bookmarks = bookmarks.filter(
+            item => item.url !== article.url
         );
+    } else {
+        bookmarks.push(article);
+    }
 
-        if (alreadySaved) {
+    saveBookmarks(bookmarks);
 
-            bookmarks = bookmarks.filter(
-                (item) => item.url !== article.url
-            );
+    updateBookmarkButtons();
 
-            saveBookmarks(bookmarks);
-
-            alert("News removed from bookmarks!");
-
-        } else {
-
-            bookmarks.push(article);
-
-            saveBookmarks(bookmarks);
-
-            alert("News saved to bookmarks!");
-
-        }
-
-        updateBookmarkButtons();
-
-    });
-
+    if (document.getElementById("bookmarkContainer")) {
+        displayBookmarks();
+    }
 });
 
 
-// =====================================
-// DISPLAY SAVED BOOKMARKS
-// =====================================
+/* =====================================================
+   DISPLAY SAVED BOOKMARKS
+   ===================================================== */
 
 function displayBookmarks() {
+    const container = document.getElementById("bookmarkContainer");
+    const emptyMessage = document.getElementById("emptyBookmarks");
 
-    const container =
-        document.getElementById("bookmarkContainer");
-
-    const emptyMessage =
-        document.getElementById("emptyBookmarks");
-
-    if (!container || !emptyMessage) {
-        return;
-    }
+    if (!container || !emptyMessage) return;
 
     const bookmarks = getBookmarks();
 
@@ -231,76 +348,101 @@ function displayBookmarks() {
 
     emptyMessage.style.display = "none";
 
-    bookmarks.forEach((article, index) => {
+    bookmarks.forEach(article => {
+        const card = createNewsCard(article);
 
-        const card = document.createElement("article");
-        card.className = "news-card";
+        const removeButton = card.querySelector(".bookmark-btn");
 
-        if (article.image) {
-
-            const image = document.createElement("img");
-            image.className = "news-image";
-            image.src = article.image;
-            image.alt = article.title || "News image";
-            image.loading = "lazy";
-
-            image.onerror = () => {
-                image.style.display = "none";
-            };
-
-            card.appendChild(image);
-
+        if (removeButton) {
+            removeButton.textContent = "✕ Remove Bookmark";
+            removeButton.classList.add("saved");
         }
 
-        const label = document.createElement("span");
-        label.textContent = "SAVED NEWS";
-        card.appendChild(label);
-
-        const title = document.createElement("h3");
-        title.textContent = article.title || "News Article";
-        card.appendChild(title);
-
-        const description = document.createElement("p");
-        description.textContent =
-            article.description || "Read the original story for more details.";
-        card.appendChild(description);
-
-        const readLink = document.createElement("a");
-        readLink.href = article.url || "#";
-        readLink.target = "_blank";
-        readLink.rel = "noopener noreferrer";
-        readLink.textContent = "Read Original News →";
-        card.appendChild(readLink);
-
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "bookmark-btn saved";
-        removeButton.textContent = "✕ Remove Bookmark";
-
-        removeButton.addEventListener("click", () => {
-
-            const currentBookmarks = getBookmarks();
-
-            currentBookmarks.splice(index, 1);
-
-            saveBookmarks(currentBookmarks);
-
-            displayBookmarks();
-
-        });
-
-        card.appendChild(removeButton);
-
         container.appendChild(card);
-
     });
 
+    updateBookmarkButtons();
 }
 
 
-// =====================================
-// INITIALIZE
-// =====================================
+/* =====================================================
+   RECENTLY VIEWED NEWS
+   ===================================================== */
 
-updateBookmarkButtons();
-displayBookmarks();
+function getRecentlyViewed() {
+    return getStorage("newsHubRecentlyViewed", []);
+}
+
+function saveRecentlyViewed(article) {
+    if (!article.url) return;
+
+    let recent = getRecentlyViewed();
+
+    recent = recent.filter(item => item.url !== article.url);
+
+    recent.unshift(article);
+
+    recent = recent.slice(0, 20);
+
+    setStorage("newsHubRecentlyViewed", recent);
+}
+
+document.addEventListener("click", event => {
+    const link = event.target.closest('a[href*="/article"]');
+
+    if (!link) return;
+
+    try {
+        const url = new URL(link.href, window.location.origin);
+
+        saveRecentlyViewed({
+            title: url.searchParams.get("title") || "News Article",
+            url: url.searchParams.get("original_url") || "",
+            image: url.searchParams.get("image") || "",
+            description: url.searchParams.get("description") || ""
+        });
+    } catch (error) {
+        console.error("Recently viewed error:", error);
+    }
+});
+
+
+/* =====================================================
+   DISPLAY RECENTLY VIEWED
+   ===================================================== */
+
+function displayRecentlyViewed() {
+    const container = document.getElementById("recentlyViewedContainer");
+    const emptyMessage = document.getElementById("emptyRecentlyViewed");
+
+    if (!container || !emptyMessage) return;
+
+    const recent = getRecentlyViewed();
+
+    container.innerHTML = "";
+
+    if (recent.length === 0) {
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    recent.forEach(article => {
+        container.appendChild(createNewsCard(article));
+    });
+
+    updateBookmarkButtons();
+}
+
+
+/* =====================================================
+   INITIALIZE NEWS HUB
+   ===================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateBookmarkButtons();
+    displayBookmarks();
+    displayRecentlyViewed();
+});
+
