@@ -21,7 +21,7 @@
     --primary:#2858d9;
     --shadow:0 15px 45px rgba(24,43,83,.08);
 }
-body.dark-mode {
+html[data-theme="dark"] {
     --bg:#0a1220;
     --surface:#111d30;
     --surface2:#1a2a42;
@@ -338,13 +338,59 @@ button,select,input{font:inherit}
     .feature-panel{flex-direction:column;align-items:flex-start;padding:25px}
     .section-heading h2{font-size:21px}
 }
+
+/* News Hub homepage refinements */
+.primary-button {
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:13px 19px; border-radius:10px;
+    background:var(--primary); color:#fff; font-size:13px; font-weight:800;
+}
+.primary-button:hover { filter:brightness(.92); transform:translateY(-2px); }
+.header-actions { gap: 8px; }
+.header-control { padding: 8px 11px; border-radius: 9px; font-size: 12px; }
+.saved-link { display: inline-flex; align-items: center; font-weight: 700; }
+.theme-button { min-width: 38px; min-height: 36px; padding: 7px; }
+.mobile-menu { display: none; min-width: 38px; }
+.latest-strip {
+    display:flex; align-items:center; gap:13px; flex-wrap:wrap;
+    margin: 0 0 26px; padding: 13px 16px;
+    background:var(--surface); border:1px solid var(--border);
+    border-left:4px solid var(--primary); border-radius:11px;
+    color:var(--muted); font-size:12px;
+}
+.latest-label { color:var(--primary); font-weight:800; letter-spacing:1px; }
+.latest-strip a { margin-left:auto; color:var(--primary); font-weight:800; white-space:nowrap; }
+.search-panel { margin: 0 auto 38px; }
+.page-container { padding-top: 28px; }
+@media(max-width:850px) {
+    .site-header { flex-wrap:wrap; align-items:center; }
+    .header-actions { margin-left:auto; }
+    .mobile-menu { display:inline-flex; align-items:center; justify-content:center; }
+    .main-nav { display:none; flex-direction:column; gap:0; padding:8px 5%; white-space:normal; }
+    .main-nav.open { display:flex; }
+    .main-nav a { padding:12px 0; border-bottom:1px solid var(--border); }
+}
+@media(max-width:560px) {
+    .site-header { flex-direction:row; align-items:center; }
+    .brand-icon { width:40px; height:40px; }
+    .brand h1 { font-size:21px; }
+    .brand p { font-size:8px; letter-spacing:1.3px; }
+    .header-actions { width:auto; gap:5px; }
+    .header-control { padding:7px 8px; font-size:11px; }
+    .saved-link { font-size:0; }
+    .saved-link::before { content:"♡"; font-size:18px; }
+    #languageSelect { max-width:92px; }
+    .latest-strip { align-items:flex-start; }
+    .latest-strip a { margin-left:0; }
+}
+
 </style>
 </head>
 
 <body>
 
 <div class="top-strip">
-    <div><strong>● NEWS HUB</strong> &nbsp; <span data-i18n="tagline">Your Daily Source of Latest News</span></div>
+    <div><strong>● NEWS HUB</strong> &nbsp; <span data-i18n="tagline">Independent News Discovery · India & World</span></div>
     <div class="top-strip-right" data-i18n="topline">INDEPENDENT NEWS DISCOVERY · INDIA & WORLD</div>
 </div>
 
@@ -358,6 +404,7 @@ button,select,input{font:inherit}
     </a>
 
     <div class="header-actions">
+        <a href="{{ url_for('bookmarks') }}" class="header-control saved-link" aria-label="Saved stories">♡ Saved</a>
         <select id="languageSelect" class="header-control" aria-label="Select language">
             <option value="en">English</option>
             <option value="hi">हिन्दी</option>
@@ -373,18 +420,20 @@ button,select,input{font:inherit}
             <option value="es">Español</option>
             <option value="fr">Français</option>
         </select>
-        <button id="themeToggle" class="header-control" type="button">🌙 Dark</button>
+        <button id="themeToggle" class="header-control theme-button" type="button" aria-label="Toggle colour theme">🌙</button>
+        <button id="mobileMenu" class="header-control mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
     </div>
 </header>
 
-<nav class="main-nav">
+<nav class="main-nav" id="mainNav">
     <a href="{{ url_for('home') }}" class="active" data-i18n="home">Home</a>
     <a href="{{ url_for('news') }}" data-i18n="latest">Latest News</a>
     <a href="{{ url_for('news', category='technology') }}" data-i18n="technology">Technology</a>
     <a href="{{ url_for('news', category='sports') }}" data-i18n="sports">Sports</a>
     <a href="{{ url_for('news', category='business') }}" data-i18n="business">Business</a>
     <a href="{{ url_for('news', category='entertainment') }}" data-i18n="entertainment">Entertainment</a>
-    <a href="{{ url_for('bookmarks') }}" data-i18n="bookmarks">♥ My Bookmarks</a>
+    <a href="{{ url_for('videos') }}">Live TV</a>
+    <a href="{{ url_for('recently_viewed') }}">Recently Viewed</a>
 </nav>
 
 <main class="page-container">
@@ -487,8 +536,8 @@ button,select,input{font:inherit}
 
 <footer class="site-footer">
     <strong>NEWS HUB.</strong>
-    <p data-i18n="tagline">Your Daily Source of Latest News</p>
-    <p>© 2026 News Hub | Built with Python, Flask and GNews API</p>
+    <p>Independent news discovery from India and around the world.</p>
+    <p>© 2026 News Hub. All rights reserved. · Developed by Divyanshu Sengar</p>
 </footer>
 
 <!-- Keep your existing search JavaScript -->
@@ -770,7 +819,7 @@ readAll:"Lire toutes les actualités →",dark:"🌙 Sombre",light:"☀️ Clair
 };
 
 const languageSelect = document.getElementById("languageSelect");
-const themeToggle = document.getElementById("themeToggle");
+
 
 function applyLanguage(language) {
     const words = translations[language] || translations.en;
@@ -790,35 +839,16 @@ function applyLanguage(language) {
     localStorage.setItem("newsHubLanguage", language);
 }
 
-function applyTheme(theme) {
-    document.body.classList.toggle("dark-mode", theme === "dark");
-    localStorage.setItem("newsHubTheme", theme);
-    updateThemeButton();
-}
-
-function updateThemeButton() {
-    const language = localStorage.getItem("newsHubLanguage") || "en";
-    const words = translations[language] || translations.en;
-    const isDark = document.body.classList.contains("dark-mode");
-    if (themeToggle) themeToggle.textContent = isDark ? words.light : words.dark;
-}
-
 if (languageSelect) languageSelect.addEventListener("change", function() {
     applyLanguage(this.value);
-    updateThemeButton();
-});
-
-if (themeToggle) themeToggle.addEventListener("click", function() {
-    const isDark = document.body.classList.contains("dark-mode");
-    applyTheme(isDark ? "light" : "dark");
 });
 
 const savedLanguage = localStorage.getItem("newsHubLanguage") || "en";
-const savedTheme = localStorage.getItem("newsHubTheme") || "light";
+
 
 if (languageSelect) languageSelect.value = savedLanguage;
 applyLanguage(savedLanguage);
-applyTheme(savedTheme);
+
 })();
 </script>
 
