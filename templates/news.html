@@ -767,15 +767,11 @@
     </nav>
 
     <main class="container">
-
         <!-- WELCOME SECTION -->
-
         <section class="welcome">
             <div class="welcome-content">
 
-                <span class="eyebrow" data-i18n="eyebrow">
-                    YOUR WORLD. YOUR NEWS.
-                </span>
+
 
                 <h2>
                     {% if selected_category == 'all' %}
@@ -797,25 +793,6 @@
                         <span data-i18n="newsWord">News</span>
                     {% endif %}
                 </h2>
-
-                <p data-i18n="welcomeDescription">
-                    Explore the latest headlines, trending stories and updates from India and around the world.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="#allNewsSection"
-                       class="hero-button"
-                       data-i18n="exploreNews">
-                        Explore News ↓
-                    </a>
-
-                    <a href="{{ url_for('bookmarks') }}"
-                       class="hero-button outline"
-                       data-i18n="savedStories">
-                        ♥ Saved Stories
-                    </a>
-                </div>
-
             </div>
         </section>
 
@@ -1154,7 +1131,8 @@
     <footer>
         <strong>NEWS HUB.</strong>
         <p data-i18n="tagline">Your Daily Source of Latest News</p>
-        <p>© 2026 News Hub | Built with Python and Flask</p>
+        <p>© 2026 News Hub. All rights reserved.</p>
+        <p>· Developed by Divyanshu Sengar</p>
     </footer>
 
     <!-- SEARCH AND BOOKMARK JAVASCRIPT -->
@@ -1181,9 +1159,6 @@
                 officialBroadcast:"OFFICIAL BROADCAST",
                 watchLive:"▶ Watch Live",
                 noLiveChannels:"No official live channels available.",
-                eyebrow:"YOUR WORLD. YOUR NEWS.", newsWord:"News",
-                welcomeDescription:"Explore the latest headlines, trending stories and updates from India and around the world.",
-                exploreNews:"Explore News ↓", savedStories:"♥ Saved Stories",
                 trendingTitle:"🔥 Trending News",
                 trendingSubtitle:"Top headlines you should not miss.",
                 popularNow:"POPULAR NOW", topTrending:"TOP TRENDING",

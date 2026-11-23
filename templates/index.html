@@ -437,36 +437,6 @@ button,select,input{font:inherit}
 </nav>
 
 <main class="page-container">
-
-    <section class="hero">
-        <div class="hero-content">
-            <div class="eyebrow">
-                <span class="live-dot"></span>
-                <span data-i18n="eyebrow">YOUR WORLD. YOUR NEWS.</span>
-            </div>
-
-            <h2>
-                <span data-i18n="hero1">Stay Informed.</span><br>
-                <span data-i18n="hero2">Stay Ahead.</span>
-            </h2>
-
-            <p class="hero-description" data-i18n="heroDescription">
-                Discover the stories shaping our world. From breaking headlines
-                to technology, sports and business, explore the news that matters
-                — all in one place.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="{{ url_for('news') }}" class="primary-button" data-i18n="explore">
-                    Explore Latest News →
-                </a>
-                <a href="{{ url_for('bookmarks') }}" class="secondary-button" data-i18n="saved">
-                    ♥ Saved Stories
-                </a>
-            </div>
-        </div>
-    </section>
-
     <section class="search-panel" aria-label="Search news">
         <span class="search-icon">⌕</span>
         <input type="search" id="searchInput"
@@ -535,9 +505,9 @@ button,select,input{font:inherit}
 </main>
 
 <footer class="site-footer">
-    <strong>NEWS HUB.</strong>
-    <p>Independent news discovery from India and around the world.</p>
-    <p>© 2026 News Hub. All rights reserved. · Developed by Divyanshu Sengar</p>
+    <strong>NEWS HUB</strong>
+    <p>Developed by Divyanshu Sengar</p>
+    <p>© 2026 News Hub. All rights reserved.</p>
 </footer>
 
 <!-- Keep your existing search JavaScript -->
@@ -549,14 +519,10 @@ button,select,input{font:inherit}
 
 const translations = {
 en:{
-tagline:"Your Daily Source of Latest News",
-topline:"INDEPENDENT NEWS DISCOVERY · INDIA & WORLD",
-brandline:"THE WORLD, IN FOCUS",
 home:"Home",latest:"Latest News",technology:"Technology",
 sports:"Sports",business:"Business",entertainment:"Entertainment",
-bookmarks:"♥ My Bookmarks",eyebrow:"YOUR WORLD. YOUR NEWS.",
-hero1:"Stay Informed.",hero2:"Stay Ahead.",
-heroDescription:"Discover the stories shaping our world. From breaking headlines to technology, sports and business, explore the news that matters — all in one place.",
+bookmarks:"♥ My Bookmarks",
+
 explore:"Explore Latest News →",saved:"♥ Saved Stories",search:"Search",
 searchPlaceholder:"Search news, topics, technology, sports...",
 categoriesTitle:"Explore Categories",
@@ -854,3 +820,4 @@ applyLanguage(savedLanguage);
 
 </body>
 </html>
+
