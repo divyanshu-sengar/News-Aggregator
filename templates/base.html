@@ -5,9 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-          content="News Hub - Latest news, trusted reporting and important updates from India and around the world.">
-
     <meta name="theme-color" content="#0b1730">
 
     <title>{% block title %}News Hub | Latest News & Updates{% endblock %}</title>
@@ -71,11 +68,11 @@
                     Latest News
                 </a>
 
-                <a href="{{ url_for('news', category='technology') }}">
-                    Technology
+                <a href="{{ url_for('news', category='entertainment') }}">
+                    Entertainment
                 </a>
 
-                <a href="{{ url_for('news', category='sports') }}">
+                 <a href="{{ url_for('news', category='sports') }}">
                     Sports
                 </a>
 
@@ -83,8 +80,8 @@
                     Business
                 </a>
 
-                <a href="{{ url_for('news', category='entertainment') }}">
-                    Entertainment
+                <a href="{{ url_for('news', category='technology') }}">
+                    Technology
                 </a>
 
                 <a href="{{ url_for('videos') }}">

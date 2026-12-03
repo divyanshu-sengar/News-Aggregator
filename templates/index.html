@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,292 +44,148 @@ body{
 a{text-decoration:none;color:inherit}
 button,select,input{font:inherit}
 .top-strip{
-    background:#0c1830;
-    color:#dce7ff;
-    padding:10px 6%;
-    display:flex;
-    justify-content:space-between;
-    gap:15px;
-    font-size:12px;
-    letter-spacing:.3px;
+    background:#0c1830;color:#dce7ff;padding:10px 6%;
+    display:flex;justify-content:space-between;gap:15px;
+    font-size:12px;letter-spacing:.3px;
 }
 .top-strip strong{color:#91b0ff}
 .site-header{
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
-    padding:19px 6%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
+    background:var(--surface);border-bottom:1px solid var(--border);
+    padding:19px 6%;display:flex;justify-content:space-between;
+    align-items:center;gap:20px;
 }
 .brand{display:flex;align-items:center;gap:13px}
 .brand-icon{
-    width:49px;height:49px;
-    border-radius:15px;
-    display:grid;place-items:center;
-    color:white;font-size:25px;font-weight:800;
+    width:49px;height:49px;border-radius:15px;display:grid;
+    place-items:center;color:white;font-size:25px;font-weight:800;
     background:linear-gradient(135deg,#2455d5,#7195ff);
     box-shadow:0 8px 22px #2858d944;
 }
-.brand h1{
-    font:800 25px 'Manrope',sans-serif;
-    margin:0;letter-spacing:-1px;
-}
+.brand h1{font:800 25px 'Manrope',sans-serif;margin:0;letter-spacing:-1px}
 .brand h1 span{color:#4776ef}
 .brand p{
-    margin:3px 0 0;
-    color:var(--muted);
-    font-size:10px;
-    letter-spacing:2px;
-    text-transform:uppercase;
+    margin:3px 0 0;color:var(--muted);font-size:10px;
+    letter-spacing:2px;text-transform:uppercase;
 }
-.header-actions{display:flex;gap:10px;align-items:center}
+.header-actions{display:flex;gap:8px;align-items:center}
 .header-control{
-    background:var(--surface);
-    border:1px solid var(--border);
-    color:var(--text);
-    border-radius:10px;
-    padding:11px 13px;
-    cursor:pointer;
-    font-size:13px;
+    background:var(--surface);border:1px solid var(--border);
+    color:var(--text);border-radius:9px;padding:8px 11px;
+    cursor:pointer;font-size:12px;
 }
 .header-control:hover{border-color:var(--primary)}
 .main-nav{
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
-    padding:0 6%;
-    display:flex;
-    gap:29px;
-    overflow-x:auto;
-    white-space:nowrap;
+    background:var(--surface);border-bottom:1px solid var(--border);
+    padding:0 6%;display:flex;gap:29px;overflow-x:auto;white-space:nowrap;
 }
 .main-nav a{
-    padding:17px 0;
-    color:var(--muted);
-    font-size:13px;
-    font-weight:700;
-    border-bottom:3px solid transparent;
+    padding:17px 0;color:var(--muted);font-size:13px;
+    font-weight:700;border-bottom:3px solid transparent;
 }
 .main-nav a:hover,.main-nav a.active{
-    color:var(--primary);
-    border-bottom-color:var(--primary);
+    color:var(--primary);border-bottom-color:var(--primary);
 }
-.page-container{
-    max-width:1250px;
-    margin:auto;
-    padding:36px 25px 70px;
-}
-.hero{
-    position:relative;
-    overflow:hidden;
-    border-radius:25px;
-    padding:70px 7%;
-    color:white;
-    background:
-      radial-gradient(circle at 85% 15%,#8aaaff55,transparent 28%),
-      linear-gradient(120deg,#0d1932,#1c3d82 65%,#2858d9);
-    box-shadow:0 22px 55px #193a821f;
-}
-.hero:after{
-    content:"NEWS";
-    position:absolute;
-    right:-12px;bottom:-60px;
-    font:800 clamp(110px,19vw,230px) 'Manrope',sans-serif;
-    color:#ffffff09;
-    pointer-events:none;
-}
-.hero-content{max-width:700px;position:relative;z-index:1}
-.eyebrow{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    padding:9px 14px;
-    border:1px solid #ffffff35;
-    background:#ffffff15;
-    border-radius:30px;
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:1.5px;
-}
-.live-dot{
-    width:8px;height:8px;border-radius:50%;
-    background:#51e4a0;
-    box-shadow:0 0 12px #51e4a0;
-}
-.hero h2{
-    font:800 clamp(39px,6vw,67px)/1.1 'Manrope',sans-serif;
-    letter-spacing:-2.5px;
-    margin:25px 0 17px;
-}
-.hero h2 span{color:#a7c0ff}
-.hero-description{
-    max-width:570px;
-    color:#d6e1f8;
-    font-size:15px;
-    line-height:1.9;
-}
-.hero-buttons{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
-.primary-button,.secondary-button{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
-    padding:14px 21px;
-    border-radius:11px;
-    font-size:13px;
-    font-weight:800;
-    transition:.2s;
-}
-.primary-button{background:white;color:#17356f}
-.secondary-button{
-    color:white;
-    border:1px solid #ffffff55;
-    background:#ffffff12;
-}
-.primary-button:hover,.secondary-button:hover{transform:translateY(-3px)}
+.page-container{max-width:1250px;margin:auto;padding:28px 25px 70px}
 .search-panel{
-    position:relative;
-    z-index:2;
-    margin:-27px auto 45px;
-    width:min(90%,780px);
-    padding:12px;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:16px;
+    position:relative;z-index:2;margin:0 auto 38px;
+    width:min(90%,780px);padding:12px;display:flex;
+    align-items:center;gap:12px;background:var(--surface);
+    border:1px solid var(--border);border-radius:16px;
     box-shadow:var(--shadow);
 }
 .search-icon{font-size:22px;padding-left:10px}
 .search-panel input{
-    flex:1;min-width:0;
-    padding:12px 4px;
-    border:0;outline:0;
-    color:var(--text);
-    background:transparent;
-    font-size:14px;
+    flex:1;min-width:0;padding:12px 4px;border:0;outline:0;
+    color:var(--text);background:transparent;font-size:14px;
 }
 .search-panel button{
-    border:0;border-radius:10px;
-    background:var(--primary);
-    color:white;padding:13px 23px;
-    font-weight:800;cursor:pointer;
+    border:0;border-radius:10px;background:var(--primary);
+    color:white;padding:13px 23px;font-weight:800;cursor:pointer;
 }
 .search-panel button:hover{filter:brightness(.9)}
 .search-results{
     margin:-25px 0 40px;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
     gap:18px;
 }
 .section-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:end;
-    gap:15px;
-    margin:45px 0 22px;
+    display:flex;justify-content:space-between;align-items:end;
+    gap:15px;margin:45px 0 22px;
 }
 .section-heading h2{
-    font:800 26px 'Manrope',sans-serif;
-    margin:0;letter-spacing:-.7px;
+    font:800 26px 'Manrope',sans-serif;margin:0;letter-spacing:-.7px;
 }
-.section-heading p{
-    color:var(--muted);
-    font-size:13px;
-    margin:7px 0 0;
-}
+.section-heading p{color:var(--muted);font-size:13px;margin:7px 0 0}
 .section-link{color:var(--primary);font-size:13px;font-weight:800}
-.category-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:17px;
-}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
 .category-card{
-    position:relative;
-    overflow:hidden;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:17px;
-    padding:25px 21px;
-    min-height:205px;
-    box-shadow:0 5px 18px #192d5008;
-    transition:.25s;
+    position:relative;overflow:hidden;background:var(--surface);
+    border:1px solid var(--border);border-radius:17px;
+    padding:25px 21px;min-height:205px;
+    box-shadow:0 5px 18px #192d5008;transition:.25s;
 }
 .category-card:hover{
-    transform:translateY(-6px);
-    border-color:var(--primary);
+    transform:translateY(-6px);border-color:var(--primary);
     box-shadow:var(--shadow);
 }
 .category-icon{
-    width:49px;height:49px;
-    display:grid;place-items:center;
-    border-radius:14px;
-    background:var(--surface2);
-    font-size:23px;
-    margin-bottom:17px;
+    width:49px;height:49px;display:grid;place-items:center;
+    border-radius:14px;background:var(--surface2);
+    font-size:23px;margin-bottom:17px;
 }
-.category-card h3{
-    font:800 17px 'Manrope',sans-serif;
-    margin:0 0 9px;
-}
+.category-card h3{font:800 17px 'Manrope',sans-serif;margin:0 0 9px}
 .category-card p{
-    color:var(--muted);
-    font-size:12px;
-    line-height:1.8;
+    color:var(--muted);font-size:12px;line-height:1.8;
     margin:0 0 16px;
 }
-.category-card a{
-    color:var(--primary);
-    font-size:12px;font-weight:800;
-}
-.category-card a:after{
-    content:"";position:absolute;inset:0;
-}
+.category-card a{color:var(--primary);font-size:12px;font-weight:800}
+.category-card a:after{content:"";position:absolute;inset:0}
 .feature-panel{
-    margin-top:48px;
-    padding:35px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:25px;
-    background:var(--surface2);
-    border:1px solid var(--border);
+    margin-top:48px;padding:35px;display:flex;
+    justify-content:space-between;align-items:center;gap:25px;
+    background:var(--surface2);border:1px solid var(--border);
     border-radius:21px;
 }
-.feature-panel h2{
-    font:800 24px 'Manrope',sans-serif;
-    margin:0 0 10px;
+.feature-panel h2{font:800 24px 'Manrope',sans-serif;margin:0 0 10px}
+.feature-panel p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.primary-button{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:13px 19px;border-radius:10px;
+    background:var(--primary);color:#fff;font-size:13px;font-weight:800;
+    transition:.2s;
 }
-.feature-panel p{
-    color:var(--muted);
-    font-size:13px;line-height:1.8;margin:0;
-}
-.feature-panel .primary-button{
-    background:var(--primary);color:white;white-space:nowrap;
-}
+.primary-button:hover{filter:brightness(.92);transform:translateY(-2px)}
+.feature-panel .primary-button{white-space:nowrap}
 .site-footer{
-    background:#0c1830;
-    color:#dce7ff;
-    padding:34px 6%;
-    text-align:center;
+    background:#0c1830;color:#dce7ff;padding:34px 6%;text-align:center;
 }
 .site-footer strong{font:800 20px 'Manrope',sans-serif}
 .site-footer p{color:#aab9d2;font-size:12px;margin:9px 0 0}
+.saved-link{display:inline-flex;align-items:center;font-weight:700}
+.theme-button{min-width:38px;min-height:36px;padding:7px}
+.mobile-menu{display:none;min-width:38px}
 @media(max-width:850px){
     .category-grid{grid-template-columns:repeat(2,1fr)}
-    .site-header{padding:16px 5%}
-    .main-nav{padding:0 5%}
+    .site-header{padding:16px 5%;flex-wrap:wrap;align-items:center}
+    .main-nav{display:none;flex-direction:column;gap:0;padding:8px 5%;white-space:normal}
+    .main-nav.open{display:flex}
+    .main-nav a{padding:12px 0;border-bottom:1px solid var(--border)}
+    .header-actions{margin-left:auto}
+    .mobile-menu{display:inline-flex;align-items:center;justify-content:center}
 }
 @media(max-width:560px){
     .top-strip{justify-content:center;text-align:center}
     .top-strip-right{display:none}
-    .site-header{align-items:flex-start;flex-direction:column}
-    .header-actions{width:100%}
-    .header-control{flex:1}
+    .site-header{flex-direction:row;align-items:center}
+    .brand-icon{width:40px;height:40px}
+    .brand h1{font-size:21px}
+    .brand p{font-size:8px;letter-spacing:1.3px}
+    .header-actions{width:auto;gap:5px}
+    .header-control{padding:7px 8px;font-size:11px}
+    .saved-link{font-size:0}
+    .saved-link::before{content:"♡";font-size:18px}
+    #languageSelect{max-width:92px}
     .hero{padding:43px 24px;border-radius:18px}
-    .hero h2{letter-spacing:-1.5px}
     .page-container{padding:22px 15px 45px}
     .category-grid{grid-template-columns:1fr}
     .category-card{min-height:175px}
@@ -338,52 +195,6 @@ button,select,input{font:inherit}
     .feature-panel{flex-direction:column;align-items:flex-start;padding:25px}
     .section-heading h2{font-size:21px}
 }
-
-/* News Hub homepage refinements */
-.primary-button {
-    display:inline-flex; align-items:center; justify-content:center;
-    padding:13px 19px; border-radius:10px;
-    background:var(--primary); color:#fff; font-size:13px; font-weight:800;
-}
-.primary-button:hover { filter:brightness(.92); transform:translateY(-2px); }
-.header-actions { gap: 8px; }
-.header-control { padding: 8px 11px; border-radius: 9px; font-size: 12px; }
-.saved-link { display: inline-flex; align-items: center; font-weight: 700; }
-.theme-button { min-width: 38px; min-height: 36px; padding: 7px; }
-.mobile-menu { display: none; min-width: 38px; }
-.latest-strip {
-    display:flex; align-items:center; gap:13px; flex-wrap:wrap;
-    margin: 0 0 26px; padding: 13px 16px;
-    background:var(--surface); border:1px solid var(--border);
-    border-left:4px solid var(--primary); border-radius:11px;
-    color:var(--muted); font-size:12px;
-}
-.latest-label { color:var(--primary); font-weight:800; letter-spacing:1px; }
-.latest-strip a { margin-left:auto; color:var(--primary); font-weight:800; white-space:nowrap; }
-.search-panel { margin: 0 auto 38px; }
-.page-container { padding-top: 28px; }
-@media(max-width:850px) {
-    .site-header { flex-wrap:wrap; align-items:center; }
-    .header-actions { margin-left:auto; }
-    .mobile-menu { display:inline-flex; align-items:center; justify-content:center; }
-    .main-nav { display:none; flex-direction:column; gap:0; padding:8px 5%; white-space:normal; }
-    .main-nav.open { display:flex; }
-    .main-nav a { padding:12px 0; border-bottom:1px solid var(--border); }
-}
-@media(max-width:560px) {
-    .site-header { flex-direction:row; align-items:center; }
-    .brand-icon { width:40px; height:40px; }
-    .brand h1 { font-size:21px; }
-    .brand p { font-size:8px; letter-spacing:1.3px; }
-    .header-actions { width:auto; gap:5px; }
-    .header-control { padding:7px 8px; font-size:11px; }
-    .saved-link { font-size:0; }
-    .saved-link::before { content:"♡"; font-size:18px; }
-    #languageSelect { max-width:92px; }
-    .latest-strip { align-items:flex-start; }
-    .latest-strip a { margin-left:0; }
-}
-
 </style>
 </head>
 
@@ -397,12 +208,8 @@ button,select,input{font:inherit}
 <header class="site-header">
     <a href="{{ url_for('home') }}" class="brand">
         <div class="brand-icon">N</div>
-        <div>
-            <h1>NEWS HUB<span>.</span></h1>
-            <p data-i18n="brandline">THE WORLD, IN FOCUS</p>
-        </div>
+        <div><h1>NEWS HUB<span>.</span></h1><p data-i18n="brandline">THE WORLD, IN FOCUS</p></div>
     </a>
-
     <div class="header-actions">
         <a href="{{ url_for('bookmarks') }}" class="header-control saved-link" aria-label="Saved stories">♡ Saved</a>
         <select id="languageSelect" class="header-control" aria-label="Select language">
@@ -428,20 +235,19 @@ button,select,input{font:inherit}
 <nav class="main-nav" id="mainNav">
     <a href="{{ url_for('home') }}" class="active" data-i18n="home">Home</a>
     <a href="{{ url_for('news') }}" data-i18n="latest">Latest News</a>
-    <a href="{{ url_for('news', category='technology') }}" data-i18n="technology">Technology</a>
+    <a href="{{ url_for('news', category='entertainment') }}" data-i18n="entertainment">Entertainment</a>
     <a href="{{ url_for('news', category='sports') }}" data-i18n="sports">Sports</a>
     <a href="{{ url_for('news', category='business') }}" data-i18n="business">Business</a>
-    <a href="{{ url_for('news', category='entertainment') }}" data-i18n="entertainment">Entertainment</a>
+    <a href="{{ url_for('news', category='technology') }}" data-i18n="technology">Technology</a>
     <a href="{{ url_for('videos') }}">Live TV</a>
     <a href="{{ url_for('recently_viewed') }}">Recently Viewed</a>
 </nav>
 
 <main class="page-container">
+
     <section class="search-panel" aria-label="Search news">
         <span class="search-icon">⌕</span>
-        <input type="search" id="searchInput"
-               placeholder="Search news, topics, technology, sports..."
-               aria-label="Search news">
+        <input type="search" id="searchInput" placeholder="Search news, topics, entertainment, sports..." aria-label="Search news">
         <button type="button" id="searchButton" data-i18n="search">Search</button>
     </section>
 
@@ -457,12 +263,11 @@ button,select,input{font:inherit}
         </div>
 
         <div class="category-grid">
-
             <article class="category-card">
-                <div class="category-icon">💻</div>
-                <h3 data-i18n="technology">Technology</h3>
-                <p data-i18n="technologyDesc">Explore AI, gadgets, startups, science and the latest innovations.</p>
-                <a href="{{ url_for('news', category='technology') }}" data-i18n="exploreTechnology">Explore Technology →</a>
+                <div class="category-icon">🎬</div>
+                <h3 data-i18n="entertainment">Entertainment</h3>
+                <p data-i18n="entertainmentDesc">Discover cinema, celebrities, television and entertainment updates.</p>
+                <a href="{{ url_for('news', category='entertainment') }}" data-i18n="exploreEntertainment">Explore Entertainment →</a>
             </article>
 
             <article class="category-card">
@@ -480,26 +285,20 @@ button,select,input{font:inherit}
             </article>
 
             <article class="category-card">
-                <div class="category-icon">🎬</div>
-                <h3 data-i18n="entertainment">Entertainment</h3>
-                <p data-i18n="entertainmentDesc">Discover cinema, celebrities, television and entertainment updates.</p>
-                <a href="{{ url_for('news', category='entertainment') }}" data-i18n="exploreEntertainment">Explore Entertainment →</a>
+                <div class="category-icon">💻</div>
+                <h3 data-i18n="technology">Technology</h3>
+                <p data-i18n="technologyDesc">Explore AI, gadgets, startups, science and the latest innovations.</p>
+                <a href="{{ url_for('news', category='technology') }}" data-i18n="exploreTechnology">Explore Technology →</a>
             </article>
-
         </div>
     </section>
 
     <section class="feature-panel">
         <div>
             <h2 data-i18n="featureTitle">Never Miss an Important Story.</h2>
-            <p data-i18n="featureDescription">
-                Explore the latest headlines from India and around the world.
-                Your daily news discovery starts here.
-            </p>
+            <p data-i18n="featureDescription">Explore the latest headlines from India and around the world. Your daily news discovery starts here.</p>
         </div>
-        <a href="{{ url_for('news') }}" class="primary-button" data-i18n="readAll">
-            Read All News →
-        </a>
+        <a href="{{ url_for('news') }}" class="primary-button" data-i18n="readAll">Read All News →</a>
     </section>
 
 </main>
@@ -510,7 +309,6 @@ button,select,input{font:inherit}
     <p>© 2026 News Hub. All rights reserved.</p>
 </footer>
 
-<!-- Keep your existing search JavaScript -->
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 <script>
@@ -518,13 +316,13 @@ button,select,input{font:inherit}
 "use strict";
 
 const translations = {
-en:{
-home:"Home",latest:"Latest News",technology:"Technology",
-sports:"Sports",business:"Business",entertainment:"Entertainment",
-bookmarks:"♥ My Bookmarks",
-
-explore:"Explore Latest News →",saved:"♥ Saved Stories",search:"Search",
-searchPlaceholder:"Search news, topics, technology, sports...",
+en: {
+tagline:"Independent News Discovery · India & World",
+topline:"INDEPENDENT NEWS DISCOVERY · INDIA & WORLD",
+brandline:"THE WORLD, IN FOCUS",
+home:"Home",latest:"Latest News",entertainment:"Entertainment",
+sports:"Sports",business:"Business",technology:"Technology",
+search:"Search",searchPlaceholder:"Search news, topics, entertainment, sports...",
 categoriesTitle:"Explore Categories",
 categoriesSubtitle:"Choose a topic and discover stories that interest you.",
 allNews:"All News →",
@@ -536,21 +334,15 @@ exploreTechnology:"Explore Technology →",exploreSports:"Explore Sports →",
 exploreBusiness:"Explore Business →",exploreEntertainment:"Explore Entertainment →",
 featureTitle:"Never Miss an Important Story.",
 featureDescription:"Explore the latest headlines from India and around the world. Your daily news discovery starts here.",
-readAll:"Read All News →",dark:"🌙 Dark",light:"☀️ Light"
+readAll:"Read All News →"
 },
-hi:{
-tagline:"ताज़ा खबरों का आपका दैनिक स्रोत",
-topline:"स्वतंत्र समाचार · भारत और दुनिया",
-brandline:"दुनिया की हर अहम खबर",
-home:"होम",latest:"ताज़ा खबरें",technology:"टेक्नोलॉजी",
-sports:"खेल",business:"व्यापार",entertainment:"मनोरंजन",
-bookmarks:"♥ मेरी पसंदीदा खबरें",eyebrow:"आपकी दुनिया। आपकी खबरें।",
-hero1:"जागरूक रहें।",hero2:"आगे बढ़ते रहें।",
-heroDescription:"दुनिया को प्रभावित करने वाली खबरें जानें। ब्रेकिंग न्यूज़, टेक्नोलॉजी, खेल और व्यापार की महत्वपूर्ण खबरें एक ही जगह पढ़ें।",
-explore:"ताज़ा खबरें पढ़ें →",saved:"♥ सेव की गई खबरें",search:"खोजें",
+hi: {
+tagline:"ताज़ा खबरों का आपका दैनिक स्रोत",topline:"स्वतंत्र समाचार · भारत और दुनिया",
+brandline:"दुनिया की हर अहम खबर",home:"होम",latest:"ताज़ा खबरें",
+technology:"टेक्नोलॉजी",sports:"खेल",business:"व्यापार",
+entertainment:"मनोरंजन",search:"खोजें",
 searchPlaceholder:"खबरें, विषय, टेक्नोलॉजी या खेल खोजें...",
-categoriesTitle:"श्रेणियां देखें",
-categoriesSubtitle:"अपना विषय चुनें और अपनी पसंद की खबरें पढ़ें।",
+categoriesTitle:"श्रेणियां देखें",categoriesSubtitle:"अपना विषय चुनें और अपनी पसंद की खबरें पढ़ें।",
 allNews:"सभी खबरें →",
 technologyDesc:"AI, गैजेट्स, स्टार्टअप, विज्ञान और नए आविष्कारों की खबरें पढ़ें।",
 sportsDesc:"टूर्नामेंट, मैच अपडेट और खिलाड़ियों की खबरें जानें।",
@@ -560,17 +352,13 @@ exploreTechnology:"टेक्नोलॉजी देखें →",exploreSp
 exploreBusiness:"व्यापार देखें →",exploreEntertainment:"मनोरंजन देखें →",
 featureTitle:"कोई महत्वपूर्ण खबर न छूटे।",
 featureDescription:"भारत और दुनिया की ताज़ा सुर्खियां पढ़ें। आपकी दैनिक समाचार यात्रा यहीं से शुरू होती है।",
-readAll:"सभी खबरें पढ़ें →",dark:"🌙 डार्क",light:"☀️ लाइट"
+readAll:"सभी खबरें पढ़ें →"
 },
-bn:{
+bn: {
 tagline:"আপনার প্রতিদিনের সর্বশেষ খবরের উৎস",topline:"স্বাধীন সংবাদ · ভারত ও বিশ্ব",
 brandline:"বিশ্বের খবর এক নজরে",home:"হোম",latest:"সর্বশেষ খবর",
-technology:"প্রযুক্তি",sports:"খেলাধুলা",business:"ব্যবসা",
-entertainment:"বিনোদন",bookmarks:"♥ বুকমার্ক",
-eyebrow:"আপনার বিশ্ব। আপনার খবর।",hero1:"সচেতন থাকুন।",hero2:"এগিয়ে থাকুন।",
-heroDescription:"বিশ্বের গুরুত্বপূর্ণ খবর, প্রযুক্তি, খেলাধুলা ও ব্যবসার সংবাদ এক জায়গায় জানুন।",
-explore:"সর্বশেষ খবর দেখুন →",saved:"♥ সংরক্ষিত খবর",search:"খুঁজুন",
-searchPlaceholder:"খবর, প্রযুক্তি, খেলাধুলা খুঁজুন...",
+technology:"প্রযুক্তি",sports:"খেলাধুলা",business:"ব্যবসা",entertainment:"বিনোদন",
+search:"খুঁজুন",searchPlaceholder:"খবর, প্রযুক্তি, খেলাধুলা খুঁজুন...",
 categoriesTitle:"বিভাগ দেখুন",categoriesSubtitle:"আপনার পছন্দের বিষয় বেছে নিন।",
 allNews:"সব খবর →",technologyDesc:"AI, গ্যাজেট, স্টার্টআপ ও বিজ্ঞানের খবর জানুন।",
 sportsDesc:"টুর্নামেন্ট, ম্যাচ ও খেলোয়াড়দের খবর অনুসরণ করুন।",
@@ -579,20 +367,16 @@ entertainmentDesc:"সিনেমা, টেলিভিশন ও বিনো
 exploreTechnology:"প্রযুক্তি দেখুন →",exploreSports:"খেলাধুলা দেখুন →",
 exploreBusiness:"ব্যবসা দেখুন →",exploreEntertainment:"বিনোদন দেখুন →",
 featureTitle:"গুরুত্বপূর্ণ খবর মিস করবেন না।",
-featureDescription:"ভারত ও বিশ্বের সর্বশেষ খবর পড়ুন।",
-readAll:"সব খবর পড়ুন →",dark:"🌙 ডার্ক",light:"☀️ লাইট"
+featureDescription:"ভারত ও বিশ্বের সর্বশেষ খবর পড়ুন।",readAll:"সব খবর পড়ুন →"
 },
-ta:{
-tagline:"உங்கள் தினசரி最新 செய்திகளின் ஆதாரம்",topline:"செய்திகள் · இந்தியா மற்றும் உலகம்",
+ta: {
+tagline:"உங்கள் தினசரி சமீபத்திய செய்திகளின் ஆதாரம்",topline:"செய்திகள் · இந்தியா மற்றும் உலகம்",
 brandline:"உலகச் செய்திகள் ஒரே இடத்தில்",home:"முகப்பு",latest:"சமீபத்திய செய்திகள்",
-technology:"தொழில்நுட்பம்",sports:"விளையாட்டு",business:"வணிகம்",
-entertainment:"பொழுதுபோக்கு",bookmarks:"♥ சேமித்தவை",
-eyebrow:"உங்கள் உலகம். உங்கள் செய்திகள்.",hero1:"விழிப்புடன் இருங்கள்.",hero2:"முன்னேறுங்கள்.",
-heroDescription:"உலகின் முக்கிய செய்திகள், தொழில்நுட்பம், விளையாட்டு மற்றும் வணிகச் செய்திகளை ஒரே இடத்தில் அறியுங்கள்.",
-explore:"செய்திகளைப் பாருங்கள் →",saved:"♥ சேமித்த செய்திகள்",search:"தேடுக",
-searchPlaceholder:"செய்திகள், தொழில்நுட்பம், விளையாட்டு தேடுங்கள்...",
+technology:"தொழில்நுட்பம்",sports:"விளையாட்டு",business:"வணிகம்",entertainment:"பொழுதுபோக்கு",
+search:"தேடுக",searchPlaceholder:"செய்திகள், தொழில்நுட்பம், விளையாட்டு தேடுங்கள்...",
 categoriesTitle:"பிரிவுகளை ஆராயுங்கள்",categoriesSubtitle:"உங்களுக்கு விருப்பமான தலைப்பைத் தேர்ந்தெடுக்கவும்.",
-allNews:"அனைத்து செய்திகள் →",technologyDesc:"AI, சாதனங்கள், தொடக்க நிறுவனங்கள் மற்றும் அறிவியல் செய்திகள்.",
+allNews:"அனைத்து செய்திகள் →",
+technologyDesc:"AI, சாதனங்கள், தொடக்க நிறுவனங்கள் மற்றும் அறிவியல் செய்திகள்.",
 sportsDesc:"போட்டிகள், ஆட்டங்கள் மற்றும் விளையாட்டு வீரர்களின் செய்திகள்.",
 businessDesc:"சந்தைகள், நிறுவனங்கள் மற்றும் பொருளாதாரச் செய்திகள்.",
 entertainmentDesc:"திரைப்படம், தொலைக்காட்சி மற்றும் பொழுதுபோக்கு செய்திகள்.",
@@ -600,17 +384,13 @@ exploreTechnology:"தொழில்நுட்பம் →",exploreSports:"�
 exploreBusiness:"வணிகம் →",exploreEntertainment:"பொழுதுபோக்கு →",
 featureTitle:"முக்கிய செய்திகளைத் தவறவிடாதீர்கள்.",
 featureDescription:"இந்தியா மற்றும் உலகின் சமீபத்திய செய்திகளை அறியுங்கள்.",
-readAll:"அனைத்து செய்திகளும் →",dark:"🌙 இருள்",light:"☀️ ஒளி"
+readAll:"அனைத்து செய்திகளும் →"
 },
-te:{
+te: {
 tagline:"మీ రోజువారీ తాజా వార్తల వేదిక",topline:"స్వతంత్ర వార్తలు · భారత్ మరియు ప్రపంచం",
 brandline:"ప్రపంచ వార్తలు ఒకే చోట",home:"హోమ్",latest:"తాజా వార్తలు",
-technology:"సాంకేతికత",sports:"క్రీడలు",business:"వ్యాపారం",
-entertainment:"వినోదం",bookmarks:"♥ సేవ్ చేసినవి",
-eyebrow:"మీ ప్రపంచం. మీ వార్తలు.",hero1:"తెలుసుకోండి.",hero2:"ముందుండండి.",
-heroDescription:"ప్రపంచంలోని ముఖ్యమైన వార్తలు, సాంకేతికత, క్రీడలు మరియు వ్యాపార వార్తలను ఒకే చోట తెలుసుకోండి.",
-explore:"తాజా వార్తలు చూడండి →",saved:"♥ సేవ్ చేసిన వార్తలు",search:"వెతకండి",
-searchPlaceholder:"వార్తలు, సాంకేతికత, క్రీడలను వెతకండి...",
+technology:"సాంకేతికత",sports:"క్రీడలు",business:"వ్యాపారం",entertainment:"వినోదం",
+search:"వెతకండి",searchPlaceholder:"వార్తలు, సాంకేతికత, క్రీడలను వెతకండి...",
 categoriesTitle:"విభాగాలను అన్వేషించండి",categoriesSubtitle:"మీకు నచ్చిన అంశాన్ని ఎంచుకోండి.",
 allNews:"అన్ని వార్తలు →",technologyDesc:"AI, గాడ్జెట్లు, స్టార్టప్‌లు మరియు విజ్ఞాన వార్తలు.",
 sportsDesc:"టోర్నమెంట్లు, మ్యాచ్‌లు మరియు క్రీడాకారుల వార్తలు.",
@@ -620,17 +400,13 @@ exploreTechnology:"సాంకేతికత →",exploreSports:"క్రీ�
 exploreBusiness:"వ్యాపారం →",exploreEntertainment:"వినోదం →",
 featureTitle:"ముఖ్యమైన వార్తలను మిస్ కావద్దు.",
 featureDescription:"భారతదేశం మరియు ప్రపంచంలోని తాజా వార్తలను చదవండి.",
-readAll:"అన్ని వార్తలు చదవండి →",dark:"🌙 డార్క్",light:"☀️ లైట్"
+readAll:"అన్ని వార్తలు చదవండి →"
 },
-mr:{
+mr: {
 tagline:"ताज्या बातम्यांचा तुमचा दैनिक स्रोत",topline:"स्वतंत्र बातम्या · भारत आणि जग",
 brandline:"जगातील बातम्या एका ठिकाणी",home:"मुख्यपृष्ठ",latest:"ताज्या बातम्या",
-technology:"तंत्रज्ञान",sports:"क्रीडा",business:"व्यवसाय",
-entertainment:"मनोरंजन",bookmarks:"♥ जतन केलेल्या बातम्या",
-eyebrow:"तुमचे जग. तुमच्या बातम्या.",hero1:"माहितगार राहा.",hero2:"पुढे राहा.",
-heroDescription:"जगातील महत्त्वाच्या बातम्या, तंत्रज्ञान, क्रीडा आणि व्यवसायविषयक बातम्या एकाच ठिकाणी वाचा.",
-explore:"ताज्या बातम्या पाहा →",saved:"♥ जतन केलेल्या बातम्या",search:"शोधा",
-searchPlaceholder:"बातम्या, तंत्रज्ञान किंवा क्रीडा शोधा...",
+technology:"तंत्रज्ञान",sports:"क्रीडा",business:"व्यवसाय",entertainment:"मनोरंजन",
+search:"शोधा",searchPlaceholder:"बातम्या, तंत्रज्ञान किंवा क्रीडा शोधा...",
 categoriesTitle:"विभाग एक्सप्लोर करा",categoriesSubtitle:"तुमचा आवडता विषय निवडा.",
 allNews:"सर्व बातम्या →",technologyDesc:"AI, गॅझेट्स, स्टार्टअप्स आणि विज्ञानविषयक बातम्या.",
 sportsDesc:"स्पर्धा, सामने आणि खेळाडूंच्या बातम्या.",
@@ -640,17 +416,13 @@ exploreTechnology:"तंत्रज्ञान पाहा →",exploreSport
 exploreBusiness:"व्यवसाय पाहा →",exploreEntertainment:"मनोरंजन पाहा →",
 featureTitle:"महत्त्वाची बातमी चुकवू नका.",
 featureDescription:"भारत आणि जगातील ताज्या बातम्या वाचा.",
-readAll:"सर्व बातम्या वाचा →",dark:"🌙 डार्क",light:"☀️ लाईट"
+readAll:"सर्व बातम्या वाचा →"
 },
-gu:{
+gu: {
 tagline:"તમારા દૈનિક તાજા સમાચારનું માધ્યમ",topline:"સ્વતંત્ર સમાચાર · ભારત અને વિશ્વ",
 brandline:"વિશ્વના સમાચાર એક જ જગ્યાએ",home:"હોમ",latest:"તાજા સમાચાર",
-technology:"ટેકનોલોજી",sports:"રમતગમત",business:"વ્યવસાય",
-entertainment:"મનોરંજન",bookmarks:"♥ સાચવેલા સમાચાર",
-eyebrow:"તમારી દુનિયા. તમારા સમાચાર.",hero1:"જાણકાર રહો.",hero2:"આગળ રહો.",
-heroDescription:"વિશ્વના મહત્વના સમાચાર, ટેકનોલોજી, રમતગમત અને વ્યવસાયના સમાચાર એક જ જગ્યાએ વાંચો.",
-explore:"તાજા સમાચાર જુઓ →",saved:"♥ સાચવેલી વાર્તાઓ",search:"શોધો",
-searchPlaceholder:"સમાચાર, ટેકનોલોજી, રમતગમત શોધો...",
+technology:"ટેકનોલોજી",sports:"રમતગમત",business:"વ્યવસાય",entertainment:"મનોરંજન",
+search:"શોધો",searchPlaceholder:"સમાચાર, ટેકનોલોજી, રમતગમત શોધો...",
 categoriesTitle:"વિભાગો શોધો",categoriesSubtitle:"તમારો મનપસંદ વિષય પસંદ કરો.",
 allNews:"બધા સમાચાર →",technologyDesc:"AI, ગેજેટ્સ, સ્ટાર્ટઅપ અને વિજ્ઞાનના સમાચાર.",
 sportsDesc:"ટુર્નામેન્ટ, મેચ અને ખેલાડીઓના સમાચાર.",
@@ -660,17 +432,13 @@ exploreTechnology:"ટેકનોલોજી જુઓ →",exploreSports:"ર
 exploreBusiness:"વ્યવસાય જુઓ →",exploreEntertainment:"મનોરંજન જુઓ →",
 featureTitle:"મહત્વપૂર્ણ સમાચાર ચૂકશો નહીં.",
 featureDescription:"ભારત અને વિશ્વના તાજા સમાચાર વાંચો.",
-readAll:"બધા સમાચાર વાંચો →",dark:"🌙 ડાર્ક",light:"☀️ લાઇટ"
+readAll:"બધા સમાચાર વાંચો →"
 },
-kn:{
+kn: {
 tagline:"ನಿಮ್ಮ ದೈನಂದಿನ ತಾಜಾ ಸುದ್ದಿಗಳ ಮೂಲ",topline:"ಸ್ವತಂತ್ರ ಸುದ್ದಿ · ಭಾರತ ಮತ್ತು ಜಗತ್ತು",
 brandline:"ವಿಶ್ವದ ಸುದ್ದಿಗಳು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ",home:"ಮುಖಪುಟ",latest:"ಇತ್ತೀಚಿನ ಸುದ್ದಿ",
-technology:"ತಂತ್ರಜ್ಞಾನ",sports:"ಕ್ರೀಡೆ",business:"ವ್ಯಾಪಾರ",
-entertainment:"ಮನರಂಜನೆ",bookmarks:"♥ ಉಳಿಸಿದ ಸುದ್ದಿಗಳು",
-eyebrow:"ನಿಮ್ಮ ಜಗತ್ತು. ನಿಮ್ಮ ಸುದ್ದಿ.",hero1:"ತಿಳಿದಿರಿ.",hero2:"ಮುಂದಿರಿ.",
-heroDescription:"ಜಗತ್ತಿನ ಪ್ರಮುಖ ಸುದ್ದಿಗಳು, ತಂತ್ರಜ್ಞಾನ, ಕ್ರೀಡೆ ಮತ್ತು ವ್ಯಾಪಾರದ ಸುದ್ದಿಗಳನ್ನು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ಓದಿ.",
-explore:"ಇತ್ತೀಚಿನ ಸುದ್ದಿ ನೋಡಿ →",saved:"♥ ಉಳಿಸಿದ ಸುದ್ದಿಗಳು",search:"ಹುಡುಕಿ",
-searchPlaceholder:"ಸುದ್ದಿ, ತಂತ್ರಜ್ಞಾನ, ಕ್ರೀಡೆ ಹುಡುಕಿ...",
+technology:"ತಂತ್ರಜ್ಞಾನ",sports:"ಕ್ರೀಡೆ",business:"ವ್ಯಾಪಾರ",entertainment:"ಮನರಂಜನೆ",
+search:"ಹುಡುಕಿ",searchPlaceholder:"ಸುದ್ದಿ, ತಂತ್ರಜ್ಞಾನ, ಕ್ರೀಡೆ ಹುಡುಕಿ...",
 categoriesTitle:"ವಿಭಾಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",categoriesSubtitle:"ನಿಮಗೆ ಇಷ್ಟವಾದ ವಿಷಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
 allNews:"ಎಲ್ಲಾ ಸುದ್ದಿ →",technologyDesc:"AI, ಗ್ಯಾಜೆಟ್‌ಗಳು, ಸ್ಟಾರ್ಟ್‌ಅಪ್‌ಗಳು ಮತ್ತು ವಿಜ್ಞಾನ ಸುದ್ದಿಗಳು.",
 sportsDesc:"ಪಂದ್ಯಾವಳಿಗಳು, ಪಂದ್ಯಗಳು ಮತ್ತು ಕ್ರೀಡಾಪಟುಗಳ ಸುದ್ದಿ.",
@@ -680,17 +448,13 @@ exploreTechnology:"ತಂತ್ರಜ್ಞಾನ →",exploreSports:"ಕ್ರ�
 exploreBusiness:"ವ್ಯಾಪಾರ →",exploreEntertainment:"ಮನರಂಜನೆ →",
 featureTitle:"ಪ್ರಮುಖ ಸುದ್ದಿಯನ್ನು ತಪ್ಪಿಸಿಕೊಳ್ಳಬೇಡಿ.",
 featureDescription:"ಭಾರತ ಮತ್ತು ಜಗತ್ತಿನ ಇತ್ತೀಚಿನ ಸುದ್ದಿಗಳನ್ನು ಓದಿ.",
-readAll:"ಎಲ್ಲಾ ಸುದ್ದಿಗಳನ್ನು ಓದಿ →",dark:"🌙 ಡಾರ್ಕ್",light:"☀️ ಲೈಟ್"
+readAll:"ಎಲ್ಲಾ ಸುದ್ದಿಗಳನ್ನು ಓದಿ →"
 },
-ml:{
+ml: {
 tagline:"നിങ്ങളുടെ ദൈനംദിന വാർത്തകളുടെ ഉറവിടം",topline:"സ്വതന്ത്ര വാർത്തകൾ · ഇന്ത്യയും ലോകവും",
 brandline:"ലോക വാർത്തകൾ ഒരിടത്ത്",home:"ഹോം",latest:"പുതിയ വാർത്തകൾ",
-technology:"സാങ്കേതികവിദ്യ",sports:"കായികം",business:"ബിസിനസ്",
-entertainment:"വിനോദം",bookmarks:"♥ സംരക്ഷിച്ച വാർത്തകൾ",
-eyebrow:"നിങ്ങളുടെ ലോകം. നിങ്ങളുടെ വാർത്തകൾ.",hero1:"അറിയുക.",hero2:"മുന്നേറുക.",
-heroDescription:"ലോകത്തിലെ പ്രധാന വാർത്തകൾ, സാങ്കേതികവിദ്യ, കായികം, ബിസിനസ് വാർത്തകൾ ഒരിടത്ത് വായിക്കൂ.",
-explore:"പുതിയ വാർത്തകൾ കാണുക →",saved:"♥ സംരക്ഷിച്ച വാർത്തകൾ",search:"തിരയുക",
-searchPlaceholder:"വാർത്തകൾ, സാങ്കേതികവിദ്യ, കായികം തിരയുക...",
+technology:"സാങ്കേതികവിദ്യ",sports:"കായികം",business:"ബിസിനസ്",entertainment:"വിനോദം",
+search:"തിരയുക",searchPlaceholder:"വാർത്തകൾ, സാങ്കേതികവിദ്യ, കായികം തിരയുക...",
 categoriesTitle:"വിഭാഗങ്ങൾ കാണുക",categoriesSubtitle:"നിങ്ങൾക്ക് ഇഷ്ടമുള്ള വിഷയം തിരഞ്ഞെടുക്കുക.",
 allNews:"എല്ലാ വാർത്തകളും →",technologyDesc:"AI, ഗാഡ്ജറ്റുകൾ, സ്റ്റാർട്ടപ്പുകൾ, ശാസ്ത്ര വാർത്തകൾ.",
 sportsDesc:"ടൂർണമെന്റുകൾ, മത്സരങ്ങൾ, കായിക താരങ്ങളുടെ വാർത്തകൾ.",
@@ -700,17 +464,13 @@ exploreTechnology:"സാങ്കേതികവിദ്യ →",exploreSports
 exploreBusiness:"ബിസിനസ് →",exploreEntertainment:"വിനോദം →",
 featureTitle:"പ്രധാന വാർത്തകൾ നഷ്ടപ്പെടുത്തരുത്.",
 featureDescription:"ഇന്ത്യയിലെയും ലോകത്തെയും പുതിയ വാർത്തകൾ വായിക്കൂ.",
-readAll:"എല്ലാ വാർത്തകളും വായിക്കുക →",dark:"🌙 ഡാർക്ക്",light:"☀️ ലൈറ്റ്"
+readAll:"എല്ലാ വാർത്തകളും വായിക്കുക →"
 },
-pa:{
+pa: {
 tagline:"ਤੁਹਾਡੀਆਂ ਰੋਜ਼ਾਨਾ ਤਾਜ਼ਾ ਖ਼ਬਰਾਂ ਦਾ ਸਰੋਤ",topline:"ਸੁਤੰਤਰ ਖ਼ਬਰਾਂ · ਭਾਰਤ ਅਤੇ ਦੁਨੀਆ",
 brandline:"ਦੁਨੀਆ ਦੀਆਂ ਖ਼ਬਰਾਂ ਇੱਕ ਥਾਂ",home:"ਮੁੱਖ ਪੰਨਾ",latest:"ਤਾਜ਼ਾ ਖ਼ਬਰਾਂ",
-technology:"ਤਕਨਾਲੋਜੀ",sports:"ਖੇਡਾਂ",business:"ਕਾਰੋਬਾਰ",
-entertainment:"ਮਨੋਰੰਜਨ",bookmarks:"♥ ਸੰਭਾਲੀਆਂ ਖ਼ਬਰਾਂ",
-eyebrow:"ਤੁਹਾਡੀ ਦੁਨੀਆ। ਤੁਹਾਡੀਆਂ ਖ਼ਬਰਾਂ।",hero1:"ਜਾਣੂ ਰਹੋ।",hero2:"ਅੱਗੇ ਰਹੋ।",
-heroDescription:"ਦੁਨੀਆ ਦੀਆਂ ਮਹੱਤਵਪੂਰਨ ਖ਼ਬਰਾਂ, ਤਕਨਾਲੋਜੀ, ਖੇਡਾਂ ਅਤੇ ਕਾਰੋਬਾਰ ਦੀਆਂ ਖ਼ਬਰਾਂ ਇੱਕ ਥਾਂ ਪੜ੍ਹੋ।",
-explore:"ਤਾਜ਼ਾ ਖ਼ਬਰਾਂ ਵੇਖੋ →",saved:"♥ ਸੰਭਾਲੀਆਂ ਖ਼ਬਰਾਂ",search:"ਖੋਜੋ",
-searchPlaceholder:"ਖ਼ਬਰਾਂ, ਤਕਨਾਲੋਜੀ ਅਤੇ ਖੇਡਾਂ ਖੋਜੋ...",
+technology:"ਤਕਨਾਲੋਜੀ",sports:"ਖੇਡਾਂ",business:"ਕਾਰੋਬਾਰ",entertainment:"ਮਨੋਰੰਜਨ",
+search:"ਖੋਜੋ",searchPlaceholder:"ਖ਼ਬਰਾਂ, ਤਕਨਾਲੋਜੀ ਅਤੇ ਖੇਡਾਂ ਖੋਜੋ...",
 categoriesTitle:"ਸ਼੍ਰੇਣੀਆਂ ਵੇਖੋ",categoriesSubtitle:"ਆਪਣਾ ਮਨਪਸੰਦ ਵਿਸ਼ਾ ਚੁਣੋ।",
 allNews:"ਸਾਰੀਆਂ ਖ਼ਬਰਾਂ →",technologyDesc:"AI, ਗੈਜਟਾਂ, ਸਟਾਰਟਅੱਪ ਅਤੇ ਵਿਗਿਆਨ ਦੀਆਂ ਖ਼ਬਰਾਂ।",
 sportsDesc:"ਟੂਰਨਾਮੈਂਟਾਂ, ਮੈਚਾਂ ਅਤੇ ਖਿਡਾਰੀਆਂ ਦੀਆਂ ਖ਼ਬਰਾਂ।",
@@ -718,19 +478,15 @@ businessDesc:"ਬਾਜ਼ਾਰ, ਕੰਪਨੀਆਂ ਅਤੇ ਅਰਥਵ�
 entertainmentDesc:"ਸਿਨੇਮਾ, ਟੈਲੀਵਿਜ਼ਨ ਅਤੇ ਮਨੋਰੰਜਨ ਦੀਆਂ ਖ਼ਬਰਾਂ।",
 exploreTechnology:"ਤਕਨਾਲੋਜੀ →",exploreSports:"ਖੇਡਾਂ →",
 exploreBusiness:"ਕਾਰੋਬਾਰ →",exploreEntertainment:"ਮਨੋਰੰਜਨ →",
-featureTitle:"ਕੋਈ ਮਹੱਤਵਪੂਰਨ ਖ਼ਬਰ ਨਾ ਗੁਆਓ।",
-featureDescription:"ਭਾਰਤ ਅਤੇ ਦੁਨੀਆ ਦੀਆਂ ਤਾਜ਼ਾ ਖ਼ਬਰਾਂ ਪੜ੍ਹੋ।",
-readAll:"ਸਾਰੀਆਂ ਖ਼ਬਰਾਂ ਪੜ੍ਹੋ →",dark:"🌙 ਡਾਰਕ",light:"☀️ ਲਾਈਟ"
+featureTitle:"ਕੋਈ ਮਹੱਤਵਪੂਰਨ ਖ਼ਬਰ ਨਾ ਗੁਆਓ.",
+featureDescription:"ਭਾਰਤ ਅਤੇ ਦੁਨੀਆ ਦੀਆਂ ਤਾਜ਼ਾ ਖ਼ਬਰਾਂ ਪੜ੍ਹੋ.",
+readAll:"ਸਾਰੀਆਂ ਖ਼ਬਰਾਂ ਪੜ੍ਹੋ →"
 },
-ur:{
+ur: {
 tagline:"آپ کی روزانہ تازہ خبروں کا ذریعہ",topline:"آزاد خبریں · ہندوستان اور دنیا",
 brandline:"دنیا کی خبریں ایک جگہ",home:"ہوم",latest:"تازہ خبریں",
-technology:"ٹیکنالوجی",sports:"کھیل",business:"کاروبار",
-entertainment:"تفریح",bookmarks:"♥ محفوظ خبریں",
-eyebrow:"آپ کی دنیا۔ آپ کی خبریں۔",hero1:"باخبر رہیں۔",hero2:"آگے رہیں۔",
-heroDescription:"دنیا کی اہم خبریں، ٹیکنالوجی، کھیل اور کاروبار کی خبریں ایک ہی جگہ پڑھیں۔",
-explore:"تازہ خبریں دیکھیں →",saved:"♥ محفوظ خبریں",search:"تلاش کریں",
-searchPlaceholder:"خبریں، ٹیکنالوجی اور کھیل تلاش کریں...",
+technology:"ٹیکنالوجی",sports:"کھیل",business:"کاروبار",entertainment:"تفریح",
+search:"تلاش کریں",searchPlaceholder:"خبریں، ٹیکنالوجی اور کھیل تلاش کریں...",
 categoriesTitle:"موضوعات دیکھیں",categoriesSubtitle:"اپنا پسندیدہ موضوع منتخب کریں۔",
 allNews:"تمام خبریں →",technologyDesc:"AI، گیجٹس، اسٹارٹ اپ اور سائنس کی خبریں۔",
 sportsDesc:"ٹورنامنٹس، میچز اور کھلاڑیوں کی خبریں۔",
@@ -738,19 +494,15 @@ businessDesc:"مارکیٹ، کمپنیوں اور معیشت کی خبریں۔"
 entertainmentDesc:"سنیما، ٹیلی ویژن اور تفریح کی خبریں۔",
 exploreTechnology:"ٹیکنالوجی →",exploreSports:"کھیل →",
 exploreBusiness:"کاروبار →",exploreEntertainment:"تفریح →",
-featureTitle:"کوئی اہم خبر مت چھوڑیں۔",
+featureTitle:"کوئی اہم خبر مت چھوڑیں.",
 featureDescription:"ہندوستان اور دنیا کی تازہ خبریں پڑھیں۔",
-readAll:"تمام خبریں پڑھیں →",dark:"🌙 ڈارک",light:"☀️ لائٹ"
+readAll:"تمام خبریں پڑھیں →"
 },
-es:{
+es: {
 tagline:"Tu fuente diaria de noticias",topline:"NOTICIAS INDEPENDIENTES · INDIA Y EL MUNDO",
 brandline:"EL MUNDO, EN FOCO",home:"Inicio",latest:"Últimas noticias",
-technology:"Tecnología",sports:"Deportes",business:"Negocios",
-entertainment:"Entretenimiento",bookmarks:"♥ Mis favoritos",
-eyebrow:"TU MUNDO. TUS NOTICIAS.",hero1:"Mantente informado.",hero2:"Ve un paso adelante.",
-heroDescription:"Descubre las historias que dan forma a nuestro mundo. Noticias de última hora, tecnología, deportes y negocios en un solo lugar.",
-explore:"Explorar noticias →",saved:"♥ Historias guardadas",search:"Buscar",
-searchPlaceholder:"Buscar noticias, tecnología, deportes...",
+technology:"Tecnología",sports:"Deportes",business:"Negocios",entertainment:"Entretenimiento",
+search:"Buscar",searchPlaceholder:"Buscar noticias, tecnología, deportes...",
 categoriesTitle:"Explorar categorías",categoriesSubtitle:"Elige un tema y descubre historias interesantes.",
 allNews:"Todas las noticias →",technologyDesc:"Explora IA, dispositivos, startups y ciencia.",
 sportsDesc:"Sigue torneos, partidos y resultados deportivos.",
@@ -760,19 +512,16 @@ exploreTechnology:"Explorar tecnología →",exploreSports:"Explorar deportes �
 exploreBusiness:"Explorar negocios →",exploreEntertainment:"Explorar entretenimiento →",
 featureTitle:"No te pierdas ninguna noticia importante.",
 featureDescription:"Descubre las últimas noticias de India y del mundo.",
-readAll:"Leer todas las noticias →",dark:"🌙 Oscuro",light:"☀️ Claro"
+readAll:"Leer todas las noticias →"
 },
-fr:{
+fr: {
 tagline:"Votre source quotidienne d'actualités",topline:"ACTUALITÉS INDÉPENDANTES · INDE ET MONDE",
 brandline:"LE MONDE EN PERSPECTIVE",home:"Accueil",latest:"Dernières actualités",
-technology:"Technologie",sports:"Sports",business:"Économie",
-entertainment:"Divertissement",bookmarks:"♥ Mes favoris",
-eyebrow:"VOTRE MONDE. VOS ACTUALITÉS.",hero1:"Restez informé.",hero2:"Gardez une longueur d'avance.",
-heroDescription:"Découvrez les histoires qui façonnent notre monde : actualités, technologie, sports et économie au même endroit.",
-explore:"Voir les actualités →",saved:"♥ Articles enregistrés",search:"Rechercher",
-searchPlaceholder:"Rechercher actualités, technologie, sports...",
+technology:"Technologie",sports:"Sports",business:"Économie",entertainment:"Divertissement",
+search:"Rechercher",searchPlaceholder:"Rechercher actualités, technologie, sports...",
 categoriesTitle:"Explorer les catégories",categoriesSubtitle:"Choisissez un sujet qui vous intéresse.",
-allNews:"Toutes les actualités →",technologyDesc:"Découvrez l'IA, les gadgets, les startups et les sciences.",
+allNews:"Toutes les actualités →",
+technologyDesc:"Découvrez l'IA, les gadgets, les startups et les sciences.",
 sportsDesc:"Suivez les tournois, les matchs et les résultats.",
 businessDesc:"Actualités des marchés, des entreprises et de l'économie.",
 entertainmentDesc:"Découvrez le cinéma, la télévision et les loisirs.",
@@ -780,19 +529,20 @@ exploreTechnology:"Voir la technologie →",exploreSports:"Voir les sports →",
 exploreBusiness:"Voir l'économie →",exploreEntertainment:"Voir le divertissement →",
 featureTitle:"Ne manquez aucune information importante.",
 featureDescription:"Découvrez les dernières actualités d'Inde et du monde.",
-readAll:"Lire toutes les actualités →",dark:"🌙 Sombre",light:"☀️ Clair"
+readAll:"Lire toutes les actualités →"
 }
 };
 
 const languageSelect = document.getElementById("languageSelect");
-
 
 function applyLanguage(language) {
     const words = translations[language] || translations.en;
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.getAttribute("data-i18n");
-        if (words[key]) element.textContent = words[key];
+        if (words[key]) {
+            element.textContent = words[key];
+        }
     });
 
     const searchInput = document.getElementById("searchInput");
@@ -802,22 +552,75 @@ function applyLanguage(language) {
 
     document.documentElement.lang = language;
     document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
-    localStorage.setItem("newsHubLanguage", language);
+
+    try {
+        localStorage.setItem("newsHubLanguage", language);
+    } catch (error) {
+        console.warn("Language preference could not be saved.");
+    }
 }
 
-if (languageSelect) languageSelect.addEventListener("change", function() {
-    applyLanguage(this.value);
-});
+if (languageSelect) {
+    languageSelect.addEventListener("change", function() {
+        applyLanguage(this.value);
+    });
+}
 
-const savedLanguage = localStorage.getItem("newsHubLanguage") || "en";
+let savedLanguage = "en";
+try {
+    savedLanguage = localStorage.getItem("newsHubLanguage") || "en";
+} catch (error) {
+    console.warn("Saved language could not be loaded.");
+}
 
-
+if (!translations[savedLanguage]) savedLanguage = "en";
 if (languageSelect) languageSelect.value = savedLanguage;
 applyLanguage(savedLanguage);
+
+/* Mobile navigation */
+const mobileMenu = document.getElementById("mobileMenu");
+const mainNav = document.getElementById("mainNav");
+
+if (mobileMenu && mainNav) {
+    mobileMenu.addEventListener("click", function() {
+        const isOpen = mainNav.classList.toggle("open");
+        mobileMenu.setAttribute("aria-expanded", String(isOpen));
+        mobileMenu.textContent = isOpen ? "✕" : "☰";
+    });
+}
+
+/* Theme toggle */
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeToggle) {
+        themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+    try {
+        localStorage.setItem("newsHubTheme", theme);
+    } catch (error) {
+        console.warn("Theme preference could not be saved.");
+    }
+}
+
+let savedTheme = "light";
+try {
+    savedTheme = localStorage.getItem("newsHubTheme") || "light";
+} catch (error) {
+    console.warn("Saved theme could not be loaded.");
+}
+setTheme(savedTheme);
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", function() {
+        const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+        setTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+}
 
 })();
 </script>
 
 </body>
 </html>
-
